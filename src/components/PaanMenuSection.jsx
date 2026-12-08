@@ -210,7 +210,7 @@ export function PaanMenuSection() {
 
                 <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-3.5 text-xs">
                   <span className="font-medium text-emerald-300">
-                    Order Par Taaza Banta Hai
+                    Aapke Saamne Taaza Banta Hai
                   </span>
                   <span className="text-zinc-400">Sirf Dukaan Par</span>
                 </div>

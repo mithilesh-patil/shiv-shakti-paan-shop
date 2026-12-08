@@ -3,8 +3,35 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { MapPin, Menu, X } from "lucide-react";
+import { MapPin, Menu, Phone, X } from "lucide-react";
 import { SHOP_INFO } from "@/data/menu";
+import { WhatsAppIcon } from "./WhatsAppIcon";
+
+const mainNumber = SHOP_INFO.phones[0].replace(/\D/g, "").replace(/^0/, "");
+const QUICK_ACTIONS = [
+  {
+    label: "Call",
+    href: `tel:+91${mainNumber}`,
+    icon: Phone,
+    className: "bg-sky-500/15 text-sky-300",
+  },
+  {
+    label: "WhatsApp",
+    href: `https://wa.me/91${mainNumber}?text=${encodeURIComponent(
+      `Namaste ${SHOP_INFO.name}! Mujhe aapki shop ke baare mein poochna tha.`
+    )}`,
+    external: true,
+    icon: WhatsAppIcon,
+    className: "bg-emerald-500 text-black",
+  },
+  {
+    label: "Directions",
+    href: SHOP_INFO.directionsUrl,
+    external: true,
+    icon: MapPin,
+    className: "bg-[#d4af37]/15 text-[#fde68a]",
+  },
+];
 
 // Keep in page order — the scroll-spy picks the last section scrolled past.
 const NAV_LINKS = [
@@ -86,6 +113,22 @@ export function Navbar() {
   }, []);
 
   return (
+    <>
+      {/* Dim + blur the page behind the open mobile menu; tap to close */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            aria-hidden="true"
+            onClick={() => setMenuOpen(false)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-30 bg-black/75 backdrop-blur-md lg:hidden"
+          />
+        )}
+      </AnimatePresence>
+
     <motion.header
       initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
@@ -183,7 +226,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="glass-card absolute inset-x-4 top-full mt-2 rounded-3xl p-3 shadow-[0_20px_50px_rgba(0,0,0,0.7)] lg:hidden"
+            className="absolute inset-x-4 top-full mt-2 rounded-3xl border border-[#d4af37]/25 bg-[#08130d] p-3 shadow-[0_20px_50px_rgba(0,0,0,0.8)] lg:hidden"
           >
             <ul className="grid gap-1">
               {NAV_LINKS.map((link) => {
@@ -209,6 +252,24 @@ export function Navbar() {
                 );
               })}
             </ul>
+            <div className="mt-3 grid grid-cols-3 gap-2 border-t border-white/10 pt-3">
+              {QUICK_ACTIONS.map((action) => {
+                const Icon = action.icon;
+                return (
+                  <a
+                    key={action.label}
+                    href={action.href}
+                    target={action.external ? "_blank" : undefined}
+                    rel={action.external ? "noopener noreferrer" : undefined}
+                    onClick={() => setMenuOpen(false)}
+                    className={`flex flex-col items-center justify-center gap-1 rounded-2xl py-3 text-xs font-bold ${action.className}`}
+                  >
+                    <Icon className="h-5 w-5" />
+                    {action.label}
+                  </a>
+                );
+              })}
+            </div>
             <div className="mt-3 flex items-center justify-center gap-2 rounded-2xl border border-emerald-400/25 bg-emerald-500/10 px-3 py-2.5 text-xs font-medium text-emerald-300">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
               {liveStatus}
@@ -217,5 +278,6 @@ export function Navbar() {
         )}
       </AnimatePresence>
     </motion.header>
+    </>
   );
 }

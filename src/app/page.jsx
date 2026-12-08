@@ -9,7 +9,6 @@ import { EssentialsSection } from "@/components/EssentialsSection";
 import { CombosSection } from "@/components/CombosSection";
 import { ReviewsAndFooter } from "@/components/ReviewsAndFooter";
 import { RealTimeEffects } from "@/components/RealTimeEffects";
-import { MobileActionBar } from "@/components/MobileActionBar";
 import { FAQS, SHOP_INFO } from "@/data/menu";
 import { FaqSection } from "@/components/FaqSection";
 import { SITE_URL } from "@/lib/site";
@@ -64,7 +63,7 @@ const faqJsonLd = {
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-[#050b08] pb-20 text-[#f4f7f5] lg:pb-0">
+    <main className="relative min-h-screen bg-[#050b08] text-[#f4f7f5]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
@@ -86,7 +85,6 @@ export default function Home() {
       <CombosSection />
       <FaqSection />
       <ReviewsAndFooter />
-      <MobileActionBar />
     </main>
   );
 }

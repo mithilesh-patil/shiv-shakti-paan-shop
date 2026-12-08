@@ -63,7 +63,7 @@ export const FAQS = [
     a: "Haan, thande Thums Up, Sprite, Limca, Coca-Cola, Maaza, Frooti, Sting, Hell aur Red Bull — glass bottle, PET bottle aur can mein.",
   },
   {
-    q: "Order ya poochne ke liye kaise contact karein?",
+    q: "Kuch poochna ho to kaise contact karein?",
     a: "Call ya WhatsApp kariye: 93774 16596, 98252 38467 ya 98245 35017. Payment cash aur UPI dono se.",
   },
 ];
