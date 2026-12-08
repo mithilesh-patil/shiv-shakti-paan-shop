@@ -17,7 +17,56 @@ export const SHOP_INFO = {
   locality: "Surat",
   region: "Gujarat",
   postalCode: "394210",
+  // Nearby Surat areas — used in SEO tags, structured data and the footer.
+  areasServed: [
+    "Navagam",
+    "Dindoli",
+    "Udhana",
+    "Godadara",
+    "Limbayat",
+    "Pandesara",
+    "Bhestan",
+    "Parvat Patiya",
+    "Kharwasa",
+    "Surat",
+  ],
 };
+
+// Real questions customers ask — shown on the page and given to Google as FAQ data.
+export const FAQS = [
+  {
+    q: "Surat mein achhi aur purani paan shop kaunsi hai?",
+    a: "Shiv Shakti Pan Center — Navagam, Dindoli mein 30 saal se zyada se chal rahi pan shop. Google par 5.0 rating hai aur Udhana, Godadara, Limbayat se bhi customers aate hain.",
+  },
+  {
+    q: "Shiv Shakti Pan Center kahan hai?",
+    a: "Shop No. 4, Shivhira Nagar, Navagam, Dindoli Road, Mahadev Temple ke paas, Surat, Gujarat 394210.",
+  },
+  {
+    q: "Pan shop kitne baje khulti hai?",
+    a: "Roz subah 7 baje se raat 11 baje tak — hafte ke saaton din.",
+  },
+  {
+    q: "Kaunse paan milte hain?",
+    a: "Calcutta Sada Paan, Banarasi Sada Paan aur Banarasi Meetha Paan — Ratna 320, Jagat, Baghban 138/69, Baba 120 ya Plain, jaisa aap chahein.",
+  },
+  {
+    q: "Kya bina tambakhu wala meetha paan milta hai?",
+    a: "Haan. Banarasi Meetha Paan aur Meetha Mava dono bina tambakhu ke milte hain — gulkand, saunf aur chandi vark ke saath.",
+  },
+  {
+    q: "Mava aur sopari kaunsi milti hai?",
+    a: "Vagdiya Mava, 138 Padika Mava, Meetha Mava, aur Katri, Sekeli, Kaccha Tukda va Nagpuri — 4 tarah ki sopari.",
+  },
+  {
+    q: "Cold drinks aur energy drinks milte hain?",
+    a: "Haan, thande Thums Up, Sprite, Limca, Coca-Cola, Maaza, Frooti, Sting, Hell aur Red Bull — glass bottle, PET bottle aur can mein.",
+  },
+  {
+    q: "Order ya poochne ke liye kaise contact karein?",
+    a: "Call ya WhatsApp kariye: 93774 16596, 98252 38467 ya 98245 35017. Payment cash aur UPI dono se.",
+  },
+];
 
 // "30 Saal Ka Safar" — replace photos with the old family photos when available
 // (put them in public/images/journey/ and change `image`). Add a `year` if known.

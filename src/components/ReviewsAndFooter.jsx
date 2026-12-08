@@ -382,6 +382,10 @@ export function ReviewsAndFooter() {
               Paan • Mava • Sopari • Cold Drinks • Attar, Belts &amp; Store
             </p>
           </div>
+
+          <p className="mt-5 text-center text-[11px] leading-relaxed text-zinc-500">
+            Surat mein pan shop — {SHOP_INFO.areasServed.join(" • ")}
+          </p>
         </div>
       </footer>
     </>

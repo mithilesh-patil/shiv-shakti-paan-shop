@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { id: "paan-menu", label: "Paan Menu", href: "#paan-menu" },
   { id: "cold-bar", label: "Cold Drinks", href: "#cold-bar" },
   { id: "store", label: "Shop Items", href: "#store" },
+  { id: "faq", label: "FAQ", href: "#faq" },
   { id: "our-shop", label: "About Us", href: "#our-shop" },
   { id: "contact", label: "Contact", href: "#contact" },
 ];
@@ -121,7 +122,7 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setActiveId(link.id)}
-                className={`relative whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-wide uppercase transition-colors xl:px-3.5 xl:text-xs ${
+                className={`relative whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-semibold tracking-wide uppercase transition-colors xl:px-3.5 xl:text-xs ${
                   isActive
                     ? "text-black"
                     : "text-zinc-300 hover:text-[#fde68a]"

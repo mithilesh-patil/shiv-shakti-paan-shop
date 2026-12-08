@@ -10,7 +10,8 @@ import { CombosSection } from "@/components/CombosSection";
 import { ReviewsAndFooter } from "@/components/ReviewsAndFooter";
 import { RealTimeEffects } from "@/components/RealTimeEffects";
 import { MobileActionBar } from "@/components/MobileActionBar";
-import { SHOP_INFO } from "@/data/menu";
+import { FAQS, SHOP_INFO } from "@/data/menu";
+import { FaqSection } from "@/components/FaqSection";
 import { SITE_URL } from "@/lib/site";
 
 // Structured data so Google understands this is a local shop (name, address, hours, phone).
@@ -36,7 +37,9 @@ const localBusinessJsonLd = {
     postalCode: SHOP_INFO.postalCode,
     addressCountry: "IN",
   },
-  areaServed: ["Navagam", "Dindoli", "Udhana", "Surat"],
+  areaServed: SHOP_INFO.areasServed.map((name) => ({ "@type": "Place", name })),
+  alternateName: ["Shivshakti Pan Center", "શિવશક્તિ પાન સેન્ટર"],
+  keywords: "pan shop Surat, paan, meetha paan, mava, sopari, cold drinks, Navagam, Dindoli",
   hasMap: SHOP_INFO.googleMapsUrl,
   sameAs: [SHOP_INFO.googleMapsUrl],
   openingHoursSpecification: [
@@ -49,12 +52,26 @@ const localBusinessJsonLd = {
   ],
 };
 
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
 export default function Home() {
   return (
     <main className="relative min-h-screen bg-[#050b08] pb-20 text-[#f4f7f5] lg:pb-0">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <RealTimeEffects />
       <Preloader />
@@ -67,6 +84,7 @@ export default function Home() {
       <ColdDrinksSection />
       <EssentialsSection />
       <CombosSection />
+      <FaqSection />
       <ReviewsAndFooter />
       <MobileActionBar />
     </main>

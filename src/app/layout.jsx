@@ -24,9 +24,9 @@ const jetbrains = JetBrains_Mono({
   weight: ["400", "500", "600"],
 });
 
-const title = "Shiv Shakti Pan Center — Navagam, Dindoli, Surat";
+const title = "Shiv Shakti Pan Center — Pan Shop in Navagam, Dindoli, Surat";
 const description =
-  "Navagam, Dindoli ki sabse purani pan ki dukaan — 30+ saal se. Calcutta & Banarasi paan, Vagdiya mava, sopari, thande cold drinks, attar aur roz ka saman. Roz 7 AM – 11 PM.";
+  "Surat ki purani pan shop — Navagam, Dindoli mein 30+ saal se. Calcutta & Banarasi meetha paan, Vagdiya mava, sopari, cold drinks. Udhana, Godadara, Limbayat ke paas. Roz 7 AM – 11 PM.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -37,17 +37,41 @@ export const metadata = {
   description,
   applicationName: "Shiv Shakti Pan Center",
   keywords: [
+    "Shiv Shakti Pan Center",
+    "Shivshakti Pan Center Surat",
+    "pan shop in Surat",
+    "paan shop Surat",
+    "best paan in Surat",
+    "pan shop near me",
+    "paan shop near me",
+    "best paan shop in Surat",
+    "best pan shop Surat",
+    "famous paan shop Surat",
+    "oldest pan shop Surat",
+    "best meetha paan Surat",
+    "tobacco free meetha paan Surat",
+    "pan shop open till 11 pm Surat",
     "pan shop Navagam",
     "pan shop Dindoli",
-    "paan shop Surat",
-    "Shiv Shakti Pan Center",
-    "Calcutta paan",
-    "Banarasi meetha paan",
-    "Vagdiya mava",
-    "138 padika mava",
-    "sopari",
-    "cold drinks Dindoli",
+    "pan shop Udhana",
+    "pan shop Godadara",
+    "pan shop Limbayat",
+    "pan shop Pandesara",
+    "pan shop Bhestan",
+    "pan center Dindoli Road",
     "pan center near Mahadev Temple Dindoli",
+    "meetha paan Surat",
+    "Calcutta paan Surat",
+    "Banarasi paan Surat",
+    "Vagdiya mava Surat",
+    "138 padika mava",
+    "mava Surat",
+    "sopari Surat",
+    "cold drinks Dindoli",
+    "Thums Up Dindoli",
+    "attar perfume Dindoli",
+    "પાન સેન્ટર સુરત",
+    "શિવશક્તિ પાન સેન્ટર",
   ],
   alternates: { canonical: "/" },
   openGraph: {
