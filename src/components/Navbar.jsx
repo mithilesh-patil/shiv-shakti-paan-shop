@@ -1,0 +1,220 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
+import { MapPin, Menu, X } from "lucide-react";
+import { SHOP_INFO } from "@/data/menu";
+
+// Keep in page order — the scroll-spy picks the last section scrolled past.
+const NAV_LINKS = [
+  { id: "studio", label: "Make Your Paan", href: "#studio" },
+  { id: "paan-menu", label: "Paan Menu", href: "#paan-menu" },
+  { id: "cold-bar", label: "Cold Drinks", href: "#cold-bar" },
+  { id: "store", label: "Shop Items", href: "#store" },
+  { id: "our-shop", label: "About Us", href: "#our-shop" },
+  { id: "contact", label: "Contact", href: "#contact" },
+];
+
+export function Navbar() {
+  const [liveStatus, setLiveStatus] = useState("Open • 7 AM – 11 PM");
+  const [activeId, setActiveId] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    const checkStatus = () => {
+      const now = new Date();
+      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+      const ist = new Date(utc + 5.5 * 3600000);
+      const hour = ist.getHours();
+      const isOpen = hour >= 7 && hour < 23;
+      const timeStr = ist.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      });
+      setLiveStatus(
+        isOpen ? `OPEN NOW • ${timeStr}` : `Opens 7 AM • ${timeStr}`
+      );
+    };
+
+    checkStatus();
+    const interval = window.setInterval(checkStatus, 30000);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const sectionIds = NAV_LINKS.map((l) => l.id);
+
+    const handleScroll = () => {
+      // At the very bottom the last section can't scroll up to the line, so pick it directly.
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 8;
+      if (atBottom) {
+        setActiveId(sectionIds[sectionIds.length - 1]);
+        return;
+      }
+
+      // A section is active once its top passes 40% of the viewport.
+      const line = window.innerHeight * 0.4;
+      let current = "";
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) {
+          current = id;
+        }
+      }
+      setActiveId(current);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, []);
+
+  return (
+    <motion.header
+      initial={{ y: -24, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.6, delay: 0.2 }}
+      className="fixed inset-x-0 top-4 z-40 mx-auto flex max-w-7xl items-center justify-between px-4"
+    >
+      <div className="glass-card flex w-full items-center justify-between gap-4 rounded-full px-4 py-2.5 shadow-[0_14px_45px_rgba(0,0,0,0.6)] sm:px-6">
+        {/* Brand */}
+        <a href="#top" className="group flex shrink-0 items-center gap-2.5">
+          <Image
+            src="/logo-mark-v2.webp"
+            alt="Shiv Shakti Pan Center logo"
+            width={40}
+            height={40}
+            priority
+            className="h-10 w-10 shrink-0 drop-shadow-[0_0_10px_rgba(212,175,55,0.35)] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
+          />
+          <div className="leading-tight whitespace-nowrap">
+            <span className="font-display block text-base font-bold tracking-wider text-gold-shimmer sm:text-lg">
+              SHIV SHAKTI
+            </span>
+            <span className="block text-[10px] tracking-[0.2em] text-emerald-300/75 uppercase">
+              Pan Center • Surat
+            </span>
+          </div>
+        </a>
+
+        {/* Single-line Desktop Links with Active Pill */}
+        <nav className="hidden items-center gap-2 rounded-full border border-white/10 bg-black/30 p-1 lg:flex">
+          {NAV_LINKS.map((link) => {
+            const isActive = activeId === link.id;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setActiveId(link.id)}
+                className={`relative whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-wide uppercase transition-colors xl:px-3.5 xl:text-xs ${
+                  isActive
+                    ? "text-black"
+                    : "text-zinc-300 hover:text-[#fde68a]"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="navbar-active-pill"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#d4af37] to-[#f6e27a] shadow-[0_0_18px_rgba(212,175,55,0.45)]"
+                  />
+                )}
+                <span className="relative z-10">{link.label}</span>
+              </a>
+            );
+          })}
+        </nav>
+
+        {/* Right Actions — Single-line Pills */}
+        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+          <div className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3 py-1.5 text-[11px] font-medium text-emerald-300 xl:flex">
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            </span>
+            <span>{liveStatus}</span>
+          </div>
+
+          <a
+            href={SHOP_INFO.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#d4af37]/45 sm:flex bg-gradient-to-r from-[#d4af37]/20 to-emerald-900/40 px-4 py-2 text-xs font-semibold tracking-wide text-[#fde68a] transition hover:border-[#fde68a] hover:bg-[#d4af37]/25"
+          >
+            <MapPin className="h-3.5 w-3.5 shrink-0" />
+            <span>Visit Shop</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#d4af37]/45 bg-black/30 text-[#fde68a] transition hover:bg-[#d4af37]/20 lg:hidden"
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile menu */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.nav
+            id="mobile-menu"
+            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.98 }}
+            transition={{ duration: 0.2 }}
+            className="glass-card absolute inset-x-4 top-full mt-2 rounded-3xl p-3 shadow-[0_20px_50px_rgba(0,0,0,0.7)] lg:hidden"
+          >
+            <ul className="grid gap-1">
+              {NAV_LINKS.map((link) => {
+                const isActive = activeId === link.id;
+                return (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      onClick={() => {
+                        setActiveId(link.id);
+                        setMenuOpen(false);
+                      }}
+                      className={`flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold tracking-wide uppercase ${
+                        isActive
+                          ? "bg-gradient-to-r from-[#d4af37] to-[#f6e27a] text-black"
+                          : "text-zinc-200 hover:bg-white/[0.06]"
+                      }`}
+                    >
+                      {link.label}
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="mt-3 flex items-center justify-center gap-2 rounded-2xl border border-emerald-400/25 bg-emerald-500/10 px-3 py-2.5 text-xs font-medium text-emerald-300">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              {liveStatus}
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </motion.header>
+  );
+}
