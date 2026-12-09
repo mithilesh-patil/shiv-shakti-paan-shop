@@ -4,8 +4,8 @@ const nextConfig = {
   partialPrefetching: true,
   reactCompiler: true,
   images: {
-    // 95 is used for the real shop photos so they stay HD
-    qualities: [75, 95],
+    // 95: real family & shop photos, 90: product/paan photos, 75: dimmed hero background
+    qualities: [75, 90, 95],
   },
   turbopack: {
     rules: {

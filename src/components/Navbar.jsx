@@ -6,11 +6,14 @@ import Image from "next/image";
 import { MapPin, Menu, Phone, X } from "lucide-react";
 import { SHOP_INFO } from "@/data/menu";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { LangToggle } from "./LangToggle";
+import { T } from "./T";
 
-const mainNumber = SHOP_INFO.phones[0].replace(/\D/g, "").replace(/^0/, "");
+const mainNumber = SHOP_INFO.whatsappNumber.replace(/^91/, "");
 const QUICK_ACTIONS = [
   {
     label: "Call",
+    labelGu: "કૉલ",
     href: `tel:+91${mainNumber}`,
     icon: Phone,
     className: "bg-sky-500/15 text-sky-300",
@@ -26,6 +29,7 @@ const QUICK_ACTIONS = [
   },
   {
     label: "Directions",
+    labelGu: "રસ્તો",
     href: SHOP_INFO.directionsUrl,
     external: true,
     icon: MapPin,
@@ -35,17 +39,26 @@ const QUICK_ACTIONS = [
 
 // Keep in page order — the scroll-spy picks the last section scrolled past.
 const NAV_LINKS = [
-  { id: "studio", label: "Make Your Paan", href: "#studio" },
-  { id: "paan-menu", label: "Paan Menu", href: "#paan-menu" },
-  { id: "cold-bar", label: "Cold Drinks", href: "#cold-bar" },
-  { id: "store", label: "Shop Items", href: "#store" },
-  { id: "faq", label: "FAQ", href: "#faq" },
-  { id: "our-shop", label: "About Us", href: "#our-shop" },
-  { id: "contact", label: "Contact", href: "#contact" },
+  { id: "studio", label: "Make Your Paan", labelGu: "તમારું પાન", href: "#studio" },
+  { id: "paan-menu", label: "Paan Menu", labelGu: "પાન મેનુ", href: "#paan-menu" },
+  { id: "cold-bar", label: "Cold Drinks", labelGu: "કોલ્ડ ડ્રિંક્સ", href: "#cold-bar" },
+  { id: "store", label: "Shop Items", labelGu: "દુકાનનો સામાન", href: "#store" },
+  { id: "faq", label: "FAQ", labelGu: "સવાલ-જવાબ", href: "#faq" },
+  { id: "our-shop", label: "About Us", labelGu: "અમારા વિશે", href: "#our-shop" },
+  { id: "contact", label: "Contact", labelGu: "સંપર્ક", href: "#contact" },
 ];
 
+function LiveStatus({ status }) {
+  if (!status) return <T hi="Open • 7 AM – 11 PM" gu="ખુલ્લું • સવારે 7 – રાત્રે 11" />;
+  return status.isOpen ? (
+    <T hi={`OPEN NOW • ${status.time}`} gu={`અત્યારે ખુલ્લું • ${status.time}`} />
+  ) : (
+    <T hi={`Opens 7 AM • ${status.time}`} gu={`સવારે 7 વાગ્યે ખુલશે • ${status.time}`} />
+  );
+}
+
 export function Navbar() {
-  const [liveStatus, setLiveStatus] = useState("Open • 7 AM – 11 PM");
+  const [liveStatus, setLiveStatus] = useState(null);
   const [activeId, setActiveId] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -65,7 +78,13 @@ export function Navbar() {
       }
     });
     observer.observe(bar);
-    return () => observer.disconnect();
+    // Gujarati labels have different widths — re-measure after switching language.
+    const onLangChange = () => setFitLevel(0);
+    window.addEventListener("langchange", onLangChange);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("langchange", onLangChange);
+    };
   }, []);
 
   useLayoutEffect(() => {
@@ -97,9 +116,7 @@ export function Navbar() {
         minute: "2-digit",
         hour12: true,
       });
-      setLiveStatus(
-        isOpen ? `OPEN NOW • ${timeStr}` : `Opens 7 AM • ${timeStr}`
-      );
+      setLiveStatus({ isOpen, time: timeStr });
     };
 
     checkStatus();
@@ -170,17 +187,17 @@ export function Navbar() {
           <Image
             src="/logo-mark-v2.webp"
             alt="Shiv Shakti Pan Center logo"
-            width={40}
-            height={40}
+            width={80}
+            height={80}
             priority
             className="h-10 w-10 shrink-0 drop-shadow-[0_0_10px_rgba(212,175,55,0.35)] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
           />
           <div className="leading-tight whitespace-nowrap">
             <span className="font-display block text-base font-bold tracking-wider text-gold-shimmer sm:text-lg">
-              SHIV SHAKTI
+              <T hi="SHIV SHAKTI" gu="શિવ શક્તિ" />
             </span>
             <span className="block text-[10px] tracking-[0.2em] text-emerald-300/75 uppercase">
-              Pan Center • Surat
+              <T hi="Pan Center • Surat" gu="પાન સેન્ટર • સુરત" />
             </span>
           </div>
         </a>
@@ -207,7 +224,9 @@ export function Navbar() {
                     className="absolute inset-0 rounded-full bg-gradient-to-r from-[#d4af37] to-[#f6e27a] shadow-[0_0_18px_rgba(212,175,55,0.45)]"
                   />
                 )}
-                <span className="relative z-10">{link.label}</span>
+                <span className="relative z-10">
+                  <T hi={link.label} gu={link.labelGu} />
+                </span>
               </a>
             );
           })}
@@ -220,7 +239,9 @@ export function Navbar() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
-            <span>{liveStatus}</span>
+            <span>
+              <LiveStatus status={liveStatus} />
+            </span>
           </div>
 
           <a
@@ -231,8 +252,12 @@ export function Navbar() {
             className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#d4af37]/45 sm:flex bg-gradient-to-r from-[#d4af37]/20 to-emerald-900/40 px-3 py-2 text-xs xl:px-4 font-semibold tracking-wide text-[#fde68a] transition hover:border-[#fde68a] hover:bg-[#d4af37]/25"
           >
             <MapPin className="h-3.5 w-3.5 shrink-0" />
-            <span className={fitLevel >= 2 ? "lg:hidden" : ""}>Visit Shop</span>
+            <span className={fitLevel >= 2 ? "lg:hidden" : ""}>
+              <T hi="Visit Shop" gu="દુકાને આવો" />
+            </span>
           </a>
+
+          <LangToggle />
 
           <button
             type="button"
@@ -275,7 +300,7 @@ export function Navbar() {
                           : "text-zinc-200 hover:bg-white/[0.06]"
                       }`}
                     >
-                      {link.label}
+                      <T hi={link.label} gu={link.labelGu} />
                       <span aria-hidden="true">→</span>
                     </a>
                   </li>
@@ -295,14 +320,14 @@ export function Navbar() {
                     className={`flex flex-col items-center justify-center gap-1 rounded-2xl py-3 text-xs font-bold ${action.className}`}
                   >
                     <Icon className="h-5 w-5" />
-                    {action.label}
+                    <T hi={action.label} gu={action.labelGu} />
                   </a>
                 );
               })}
             </div>
             <div className="mt-3 flex items-center justify-center gap-2 rounded-2xl border border-emerald-400/25 bg-emerald-500/10 px-3 py-2.5 text-xs font-medium text-emerald-300">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              {liveStatus}
+              <LiveStatus status={liveStatus} />
             </div>
           </motion.nav>
         )}

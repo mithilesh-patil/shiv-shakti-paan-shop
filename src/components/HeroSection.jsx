@@ -5,13 +5,15 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowDownRight, Leaf, Snowflake, Sparkles } from "lucide-react";
 import { FizzCanvas } from "./FizzCanvas";
 import { ImageSlider } from "./ImageSlider";
+import { T } from "./T";
+import { YearsSince } from "./YearsSince";
 import { SHOP_INFO } from "@/data/menu";
 
 const PAAN_SLIDES = [
-  { src: "/images/paan/sada-paan.webp", alt: "Calcutta Sada Paan", label: "Sada Paan" },
-  { src: "/images/paan/meetha-paan.webp", alt: "Banarasi Meetha Paan", label: "Meetha Paan" },
-  { src: "/images/paan/surat-mava.webp", alt: "Vagdiya & 138 Padika Mava", label: "Mava" },
-  { src: "/images/paan/sopari.webp", alt: "Sopari ki varieties", label: "Sopari" },
+  { src: "/images/paan/sada-paan.webp", alt: "Calcutta Sada Paan", label: "Sada Paan", labelGu: "સાદા પાન" },
+  { src: "/images/paan/meetha-paan.webp", alt: "Banarasi Meetha Paan", label: "Meetha Paan", labelGu: "મીઠા પાન" },
+  { src: "/images/paan/surat-mava.webp", alt: "Vagdiya & 138 Padika Mava", label: "Mava", labelGu: "માવો" },
+  { src: "/images/paan/sopari.webp", alt: "Sopari ki varieties", label: "Sopari", labelGu: "સોપારી" },
 ];
 
 const DRINK_SLIDES = [
@@ -82,7 +84,9 @@ export function HeroSection() {
             className="mb-5 inline-flex max-w-full items-center gap-2 rounded-2xl border border-[#d4af37]/35 bg-[#0a1a13]/80 px-4 py-1.5 text-[10px] leading-snug font-medium tracking-[0.12em] text-[#fde68a] uppercase backdrop-blur-md sm:rounded-full sm:text-xs sm:tracking-[0.2em]"
           >
             <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#d4af37]" />
-            <span>Navagam, Dindoli • Surat</span>
+            <span>
+              <T hi="Shivhira Nagar, Navagam • Surat" gu="શિવહીરા નગર, નવાગામ • સુરત" />
+            </span>
           </motion.div>
 
           <motion.h1
@@ -91,8 +95,12 @@ export function HeroSection() {
             transition={{ duration: 0.75, delay: 0.1 }}
             className="font-display text-5xl leading-[0.98] font-bold tracking-tight sm:text-6xl lg:text-7xl"
           >
-            <span className="block text-white">SHIV SHAKTI</span>
-            <span className="text-gold-shimmer mt-1 block">PAN CENTER</span>
+            <span className="block text-white">
+              <T hi="SHIV SHAKTI" gu="શિવ શક્તિ" />
+            </span>
+            <span className="text-gold-shimmer mt-1 block">
+              <T hi="PAN CENTER" gu="પાન સેન્ટર" />
+            </span>
           </motion.h1>
 
           <motion.p
@@ -102,7 +110,7 @@ export function HeroSection() {
             className="font-display mt-4 flex items-center gap-3 text-xl text-[#fde68a] italic sm:text-2xl"
           >
             <span className="hidden h-px w-10 shrink-0 bg-gradient-to-r from-transparent to-[#d4af37] sm:block" />
-            {SHOP_INFO.tagline}
+            <T hi={SHOP_INFO.tagline} gu={SHOP_INFO.taglineGu} />
             <span className="hidden h-px w-10 shrink-0 bg-gradient-to-l from-transparent to-[#d4af37] sm:block" />
           </motion.p>
 
@@ -112,25 +120,54 @@ export function HeroSection() {
             transition={{ duration: 0.75, delay: 0.22 }}
             className="mt-6 max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg"
           >
-            Calcutta &amp; Banarasi{" "}
-            <span className="font-semibold text-[#fde68a]">
-              Sada &amp; Meetha Paan
-            </span>
-            ,{" "}
-            <span className="font-semibold text-amber-300">
-              Vagdiya &amp; 138 Padika Mava
-            </span>
-            , 4 tarah ki{" "}
-            <span className="font-semibold text-emerald-300">Sopari</span>,
-            ekdum chilled{" "}
-            <span className="font-semibold text-sky-300">
-              Thums Up, Sprite, Hell &amp; Red Bull
-            </span>{" "}
-            aur saath mein{" "}
-            <span className="font-semibold text-white">
-              Attar, Belts, Cadbury &amp; Balaji
-            </span>{" "}
-            — sab ek hi dukaan par.
+            <T
+              hi={
+                <>
+                  Calcutta &amp; Banarasi{" "}
+                  <span className="font-semibold text-[#fde68a]">
+                    Sada &amp; Meetha Paan
+                  </span>
+                  ,{" "}
+                  <span className="font-semibold text-amber-300">
+                    Vagdiya &amp; 138 Padika Mava
+                  </span>
+                  , 4 tarah ki{" "}
+                  <span className="font-semibold text-emerald-300">Sopari</span>,
+                  ekdum chilled{" "}
+                  <span className="font-semibold text-sky-300">
+                    Thums Up, Sprite, Hell &amp; Red Bull
+                  </span>{" "}
+                  aur saath mein{" "}
+                  <span className="font-semibold text-white">
+                    Attar, Belts, Cadbury &amp; Balaji
+                  </span>{" "}
+                  — sab ek hi dukaan par.
+                </>
+              }
+              gu={
+                <>
+                  કલકત્તા અને બનારસી{" "}
+                  <span className="font-semibold text-[#fde68a]">
+                    સાદા અને મીઠા પાન
+                  </span>
+                  ,{" "}
+                  <span className="font-semibold text-amber-300">
+                    વગડિયા અને ૧૩૮ પડીકા માવો
+                  </span>
+                  , 4 જાતની{" "}
+                  <span className="font-semibold text-emerald-300">સોપારી</span>,
+                  એકદમ ઠંડા{" "}
+                  <span className="font-semibold text-sky-300">
+                    Thums Up, Sprite, Hell &amp; Red Bull
+                  </span>{" "}
+                  અને સાથે{" "}
+                  <span className="font-semibold text-white">
+                    અત્તર, બેલ્ટ, Cadbury &amp; Balaji
+                  </span>{" "}
+                  — બધું એક જ દુકાને.
+                </>
+              }
+            />
           </motion.p>
 
           {/* CTAs */}
@@ -144,7 +181,9 @@ export function HeroSection() {
               href="#paan-menu"
               className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#d4af37] via-[#f6e27a] to-[#c79522] px-7 py-3.5 text-sm font-bold tracking-wide text-black shadow-[0_0_35px_rgba(212,175,55,0.4)] transition hover:scale-[1.03]"
             >
-              <span>Paan, Mava &amp; Sopari</span>
+              <span>
+                <T hi="Paan, Mava & Sopari" gu="પાન, માવો અને સોપારી" />
+              </span>
               <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
             </a>
 
@@ -153,14 +192,18 @@ export function HeroSection() {
               className="inline-flex items-center gap-2.5 rounded-full border border-sky-400/40 bg-sky-500/10 px-6 py-3.5 text-sm font-semibold text-sky-200 backdrop-blur-md transition hover:border-sky-300 hover:bg-sky-500/20"
             >
               <Snowflake className="h-4 w-4 text-sky-300" />
-              <span>Cold &amp; Energy Drinks</span>
+              <span>
+                <T hi="Cold & Energy Drinks" gu="કોલ્ડ અને એનર્જી ડ્રિંક્સ" />
+              </span>
             </a>
 
             <a
               href="#store"
               className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-5 py-3.5 text-sm font-semibold text-zinc-200 transition hover:border-[#d4af37]/50 hover:text-[#fde68a]"
             >
-              <span>Perfume, Belt &amp; Baaki Saman</span>
+              <span>
+                <T hi="Perfume, Belt & Baaki Saman" gu="પરફ્યુમ, બેલ્ટ અને બીજો સામાન" />
+              </span>
             </a>
           </motion.div>
 
@@ -173,21 +216,30 @@ export function HeroSection() {
           >
             <div>
               <p className="font-display text-2xl font-bold text-[#fde68a]">
-                30+ Saal
+                <YearsSince /> <T hi="Saal" gu="વર્ષ" />
               </p>
-              <p className="text-xs text-zinc-400">Navagam ki sabse purani dukaan</p>
+              <p className="text-xs text-zinc-400">
+                <T
+                  hi="1986 se, Navagam ki sabse purani dukaan"
+                  gu="1986 થી, નવાગામની સૌથી જૂની દુકાન"
+                />
+              </p>
             </div>
             <div>
               <p className="font-display text-2xl font-bold text-emerald-300">
                 5.0 ★
               </p>
-              <p className="text-xs text-zinc-400">Google rating</p>
+              <p className="text-xs text-zinc-400">
+                <T hi="Google rating" gu="Google રેટિંગ" />
+              </p>
             </div>
             <div>
               <p className="font-display text-2xl font-bold text-sky-300">
                 7 – 11
               </p>
-              <p className="text-xs text-zinc-400">Roz khuli, subah se raat</p>
+              <p className="text-xs text-zinc-400">
+                <T hi="Roz khuli, subah se raat" gu="રોજ ખુલ્લું, સવારથી રાત" />
+              </p>
             </div>
           </motion.div>
         </div>
@@ -205,26 +257,29 @@ export function HeroSection() {
               <ImageSlider slides={PAAN_SLIDES} interval={2800} />
               <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-[#071912]/80 via-transparent to-black/30" />
               <span className="absolute top-2.5 left-3 z-30 inline-flex items-center gap-1 rounded-full bg-emerald-500/30 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-200 backdrop-blur-md">
-                <Leaf className="h-3 w-3 text-emerald-300" /> Roz Taaza
+                <Leaf className="h-3 w-3 text-emerald-300" />{" "}
+                <T hi="Roz Taaza" gu="રોજ તાજું" />
               </span>
             </div>
             <div className="p-4 pt-2">
               <p className="font-display text-xl font-bold text-white">
-                Paan, Mava &amp; Sopari
+                <T hi="Paan, Mava & Sopari" gu="પાન, માવો અને સોપારી" />
               </p>
               <p className="mt-1 text-xs text-zinc-300">
-                Ratna 320, Jagat, Baghban 138/69, Baba 120, Vagdiya aur
-                Meetha — sab milega.
+                <T
+                  hi="Ratna 320, Jagat, Baghban 138/69, Baba 120, Vagdiya aur Meetha — sab milega."
+                  gu="રત્ના ૩૨૦, જગત, બાઘબાન ૧૩૮/૬૯, બાબા ૧૨૦, વગડિયા અને મીઠો — બધું મળશે."
+                />
               </p>
               <div className="mt-3 flex items-center justify-between text-xs">
                 <span className="font-medium text-[#fde68a]">
-                  Sada • Meetha • Mava
+                  <T hi="Sada • Meetha • Mava" gu="સાદા • મીઠા • માવો" />
                 </span>
                 <a
                   href="#paan-menu"
                   className="text-emerald-300 underline-offset-4 hover:underline"
                 >
-                  Explore →
+                  <T hi="Explore →" gu="જુઓ →" />
                 </a>
               </div>
             </div>
@@ -246,25 +301,29 @@ export function HeroSection() {
               />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 bg-gradient-to-t from-black/40 to-transparent" />
               <span className="absolute top-2.5 left-3 z-30 inline-flex items-center gap-1 rounded-full bg-sky-600 px-2.5 py-0.5 text-[10px] font-semibold text-white shadow-md">
-                <Snowflake className="h-3 w-3 text-white" /> Baraf Jaisa Thanda
+                <Snowflake className="h-3 w-3 text-white" />{" "}
+                <T hi="Baraf Jaisa Thanda" gu="બરફ જેવું ઠંડું" />
               </span>
             </div>
             <div className="p-4 pt-2">
               <p className="font-display text-xl font-bold text-white">
-                Cold &amp; Energy Drinks
+                <T hi="Cold & Energy Drinks" gu="કોલ્ડ અને એનર્જી ડ્રિંક્સ" />
               </p>
               <p className="mt-1 text-xs text-zinc-300">
-                Thums Up, Sprite, Coke, Maaza, Sting, Hell &amp; Red Bull — sab thande.
+                <T
+                  hi="Thums Up, Sprite, Coke, Maaza, Sting, Hell & Red Bull — sab thande."
+                  gu="Thums Up, Sprite, Coke, Maaza, Sting, Hell & Red Bull — બધું ઠંડું."
+                />
               </p>
               <div className="mt-3 flex items-center justify-between text-xs">
                 <span className="font-medium text-sky-300">
-                  Glass • Bottle • Can
+                  <T hi="Glass • Bottle • Can" gu="ગ્લાસ • બોટલ • કેન" />
                 </span>
                 <a
                   href="#cold-bar"
                   className="text-sky-300 underline-offset-4 hover:underline"
                 >
-                  View Drinks →
+                  <T hi="View Drinks →" gu="ડ્રિંક્સ જુઓ →" />
                 </a>
               </div>
             </div>
@@ -278,7 +337,7 @@ export function HeroSection() {
         transition={{ repeat: Infinity, duration: 2 }}
         className="absolute bottom-6 left-1/2 -translate-x-1/2 text-center text-[11px] tracking-[0.25em] text-zinc-400 uppercase"
       >
-        Neeche Scroll Kariye
+        <T hi="Neeche Scroll Kariye" gu="નીચે સ્ક્રોલ કરો" />
       </motion.div>
     </section>
   );

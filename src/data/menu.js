@@ -1,9 +1,20 @@
+// Family members who answer the shop phones, eldest first.
+// The main Call/WhatsApp number (navbar, footer button) is `whatsappNumber` below.
+const CONTACTS = [
+  { name: "Vinod Bhagwan Patil", nameGu: "વિનોદ ભગવાન પાટીલ", phone: "98252 38467" },
+  { name: "Narendra Bhagwan Patil", nameGu: "નરેન્દ્ર ભગવાન પાટીલ", phone: "98245 35017" },
+  { name: "Hitendra Bhagwan Patil", nameGu: "હિતેન્દ્ર ભગવાન પાટીલ", phone: "93774 16596" },
+];
+
 export const SHOP_INFO = {
+  founder: "Bhagwan Digambar Patil",
   name: "Shiv Shakti Pan Center",
-  tagline: "Swaad Wahi, Bharosa Wahi — 30 Saal Se",
+  tagline: "Swaad Wahi, Bharosa Wahi — 1986 Se",
+  taglineGu: "સ્વાદ એ જ, ભરોસો એ જ — 1986 થી",
+  timingsGu: "સવારે 7 થી રાત્રે 11 (રોજ)",
   whatsappNumber: "919377416596",
-  phoneDisplay: "93774 16596",
-  phones: ["93774 16596", "98252 38467", "98245 35017"],
+  contacts: CONTACTS,
+  phones: CONTACTS.map((c) => c.phone),
   address:
     "Shop No. 4, Shivhira Nagar, Navagam, Dindoli Rd, near Mahadev Temple, Udhana, Surat, Gujarat 394210",
   timings: "7:00 AM – 11:00 PM (Daily)",
@@ -36,69 +47,132 @@ export const SHOP_INFO = {
 export const FAQS = [
   {
     q: "Surat mein achhi aur purani paan shop kaunsi hai?",
-    a: "Shiv Shakti Pan Center — Navagam, Dindoli mein 30 saal se zyada se chal rahi pan shop. Google par 5.0 rating hai aur Udhana, Godadara, Limbayat se bhi customers aate hain.",
+    qGu: "સુરતમાં સારી અને જૂની પાનની દુકાન કઈ છે?",
+    aGu: "શિવ શક્તિ પાન સેન્ટર — શિવહીરા નગર, નવાગામ (ડિંડોલી)માં 1986થી ચાલતી પાનની દુકાન. શ્રી ભગવાન દિગંબર પાટીલે શરૂ કરી હતી — આજે પણ એ જ સ્વાદ અને એ જ પ્રેમ. Google પર 5.0 રેટિંગ છે અને ઉધના, ગોડાદરા, લિંબાયતથી પણ ગ્રાહકો આવે છે.",
+    a: "Shiv Shakti Pan Center — Shivhira Nagar, Navagam (Dindoli) mein 1986 se chal rahi pan shop — Shri Bhagwan Digambar Patil ne shuru ki thi. Aaj bhi wahi swaad aur wahi pyaar. Google par 5.0 rating hai aur Udhana, Godadara, Limbayat se bhi customers aate hain.",
   },
   {
     q: "Shiv Shakti Pan Center kahan hai?",
+    qGu: "શિવ શક્તિ પાન સેન્ટર ક્યાં છે?",
+    aGu: "દુકાન નં. 4, શિવહીરા નગર, નવાગામ, ડિંડોલી રોડ, મહાદેવ મંદિર પાસે, સુરત, ગુજરાત 394210.",
     a: "Shop No. 4, Shivhira Nagar, Navagam, Dindoli Road, Mahadev Temple ke paas, Surat, Gujarat 394210.",
   },
   {
     q: "Pan shop kitne baje khulti hai?",
+    qGu: "પાનની દુકાન કેટલા વાગ્યે ખુલે છે?",
+    aGu: "રોજ સવારે 7 વાગ્યાથી રાત્રે 11 વાગ્યા સુધી — અઠવાડિયાના સાતેય દિવસ.",
     a: "Roz subah 7 baje se raat 11 baje tak — hafte ke saaton din.",
   },
   {
     q: "Kaunse paan milte hain?",
+    qGu: "કયા પાન મળે છે?",
+    aGu: "કલકત્તા સાદા પાન, બનારસી સાદા પાન અને બનારસી મીઠા પાન — રત્ના ૩૨૦, જગત, બાઘબાન ૧૩૮/૬૯, બાબા ૧૨૦ અથવા પ્લેન, જેવું તમને ગમે.",
     a: "Calcutta Sada Paan, Banarasi Sada Paan aur Banarasi Meetha Paan — Ratna 320, Jagat, Baghban 138/69, Baba 120 ya Plain, jaisa aap chahein.",
   },
   {
     q: "Kya bina tambakhu wala meetha paan milta hai?",
+    qGu: "શું તમાકુ વગરનું મીઠું પાન મળે છે?",
+    aGu: "હા. બનારસી મીઠા પાન અને મીઠો માવો બંને તમાકુ વગર મળે છે — ગુલકંદ, વરિયાળી અને ચાંદીના વરખ સાથે.",
     a: "Haan. Banarasi Meetha Paan aur Meetha Mava dono bina tambakhu ke milte hain — gulkand, saunf aur chandi vark ke saath.",
   },
   {
     q: "Mava aur sopari kaunsi milti hai?",
+    qGu: "કયો માવો અને સોપારી મળે છે?",
+    aGu: "વગડિયા માવો, ૧૩૮ પડીકા માવો, મીઠો માવો, અને કતરી, શેકેલી, કાચા ટુકડા અને નાગપુરી — 4 પ્રકારની સોપારી.",
     a: "Vagdiya Mava, 138 Padika Mava, Meetha Mava, aur Katri, Sekeli, Kaccha Tukda va Nagpuri — 4 tarah ki sopari.",
   },
   {
     q: "Cold drinks aur energy drinks milte hain?",
+    qGu: "કોલ્ડ ડ્રિંક્સ અને એનર્જી ડ્રિંક્સ મળે છે?",
+    aGu: "હા, ઠંડા Thums Up, Sprite, Limca, Coca-Cola, Maaza, Frooti, Sting, Hell અને Red Bull — કાચની બોટલ, PET બોટલ અને કેનમાં.",
     a: "Haan, thande Thums Up, Sprite, Limca, Coca-Cola, Maaza, Frooti, Sting, Hell aur Red Bull — glass bottle, PET bottle aur can mein.",
   },
   {
     q: "Kuch poochna ho to kaise contact karein?",
-    a: "Call ya WhatsApp kariye: 93774 16596, 98252 38467 ya 98245 35017. Payment cash aur UPI dono se.",
+    qGu: "કંઈ પૂછવું હોય તો કેવી રીતે સંપર્ક કરવો?",
+    aGu: "કૉલ કે WhatsApp કરો: વિનોદ ભગવાન પાટીલ 98252 38467, નરેન્દ્ર ભગવાન પાટીલ 98245 35017 અથવા હિતેન્દ્ર ભગવાન પાટીલ 93774 16596. પેમેન્ટ રોકડ અને UPI બંનેથી.",
+    a: "Call ya WhatsApp kariye: Vinod Bhagwan Patil 98252 38467, Narendra Bhagwan Patil 98245 35017 ya Hitendra Bhagwan Patil 93774 16596. Payment cash aur UPI dono se.",
   },
 ];
 
-// "30 Saal Ka Safar" — replace photos with the old family photos when available
-// (put them in public/images/journey/ and change `image`). Add a `year` if known.
+export const FOUNDED_YEAR = 1986;
+
+// "Hamari Kahani" — restored family photos, oldest first. The last step is today's shop.
+// "{years}" in a text is replaced by the live years-since-1986 count (components/YearsSince.jsx).
 export const JOURNEY = [
   {
     id: "shuruaat",
-    title: "Shuruaat",
-    when: "30+ saal pehle",
-    text: "Shivhira Nagar, Navagam mein Shiv Shakti Pan Center ki shuruaat hui — Mahadev Mandir ke paas, Dindoli Road par.",
-    image: "/images/journey/shuruaat.webp",
+    when: "1986",
+    whenGu: "1986",
+    title: "Ek Sapna, Ek Board",
+    titleGu: "એક સપનું, એક બોર્ડ",
+    text: "1986 mein Shri Bhagwan Digambar Patil ne apni mehnat se Shivhira Nagar mein yeh chhoti si dukaan kholi. Tab kisi ko pata nahi tha ki yeh dukaan ek din poore mohalle ki apni dukaan ban jaayegi.",
+    textGu: "1986માં શ્રી ભગવાન દિગંબર પાટીલે પોતાની મહેનતથી શિવહીરા નગરમાં આ નાની દુકાન ખોલી. ત્યારે કોઈને ખબર નહોતી કે આ દુકાન એક દિવસ આખા વિસ્તારની પોતાની દુકાન બની જશે.",
+    image: "/images/journey/1986-shuruaat.webp",
   },
   {
-    id: "parivaar",
-    title: "Parivaar Ki Shop",
-    when: "Peedhi dar peedhi",
-    text: "Shop aaj bhi wahi parivaar chalata hai. Paan, mava aur sopari ke saath cold drinks, attar, belt aur roz ka saman bhi milta hai.",
-    image: "/images/journey/parivaar.webp",
+    id: "bachpan",
+    when: "Agli Peedhi",
+    whenGu: "નવી પેઢી",
+    title: "Dukaan Ke Saamne Bade Hue",
+    titleGu: "દુકાનની સામે મોટા થયા",
+    text: "Is photo ke chhote bachche Patil parivaar ki agli peedhi hain. Shri Bhagwan Patil ki dukaan ke saamne khelte-khelte yeh bachche bade hue.",
+    textGu: "આ ફોટાના નાના બાળકો પાટીલ પરિવારની નવી પેઢી છે. શ્રી ભગવાન પાટીલની દુકાનની સામે રમતાં-રમતાં આ બાળકો મોટા થયા.",
+    image: "/images/journey/purani-dukaan.webp",
+  },
+  {
+    id: "counter",
+    when: "Wahi Counter",
+    whenGu: "એ જ કાઉન્ટર",
+    title: "Hitendra Bhagwan Patil",
+    titleGu: "હિતેન્દ્ર ભગવાન પાટીલ",
+    text: "Deewar par purani ghadi, saamne kaanch ke dabbe, aur beech mein Hitendra Bhagwan Patil. Yeh chhota sa counter hi unki pehli paathshaala thi — yahin seekha ki paan sirf swaad nahi, ek rishta hai.",
+    textGu: "દીવાલ પર જૂની ઘડિયાળ, સામે કાચની બરણીઓ, અને વચ્ચે હિતેન્દ્ર ભગવાન પાટીલ. આ નાનું કાઉન્ટર જ એમની પહેલી શાળા હતું — અહીં જ શીખ્યા કે પાન ફક્ત સ્વાદ નથી, એક સંબંધ છે.",
+    image: "/images/journey/counter.webp",
+  },
+  {
+    id: "tiranga",
+    when: "Har Tyohaar",
+    whenGu: "દરેક તહેવાર",
+    title: "Khushiyan Saath Manayi",
+    titleGu: "ખુશીઓ સાથે ઉજવી",
+    text: "15 August ho ya Diwali — har tyohaar is dukaan par saath manaya. Grahak kab dost ban gaye, pata hi nahi chala.",
+    textGu: "15 ઓગસ્ટ હોય કે દિવાળી — દરેક તહેવાર આ દુકાન પર સાથે ઉજવ્યો. ગ્રાહકો ક્યારે મિત્રો બની ગયા, ખબર જ ન પડી.",
+    image: "/images/journey/tiranga.webp",
+  },
+  {
+    id: "saath",
+    when: "Peedhi Dar Peedhi",
+    whenGu: "પેઢી દર પેઢી",
+    title: "Chaaron Bhai",
+    titleGu: "ચારેય ભાઈ",
+    text: "Vinod, Dharmendra, Narendra aur Hitendra Bhagwan Patil — Shri Bhagwan Patil ke chaaron bete, sabse bade se sabse chhote tak, ek saath. Dukaan ko chaaron bhaiyon ne mehnat se sambhala, aur har grahak se rishta pyaar se nibhaya.",
+    textGu: "વિનોદ, ધર્મેન્દ્ર, નરેન્દ્ર અને હિતેન્દ્ર ભગવાન પાટીલ — શ્રી ભગવાન પાટીલના ચારેય દીકરા, સૌથી મોટાથી સૌથી નાના સુધી, એક સાથે. દુકાનને ચારેય ભાઈઓએ મહેનતથી સાચવી, અને દરેક ગ્રાહક સાથે સંબંધ પ્રેમથી નિભાવ્યો.",
+    image: "/images/journey/parivaar-saath.webp",
   },
   {
     id: "aaj",
-    title: "Aaj",
-    when: "Navagam ki sabse purani dukaan",
-    text: "Roz subah 7 se raat 11 tak khuli. Google par 5.0 rating — aur aaj bhi hum khud shop par milte hain.",
+    when: "Aaj",
+    whenGu: "આજે",
+    title: "Unka Aashirwad, Aaj Bhi",
+    titleGu: "એમના આશીર્વાદ, આજે પણ",
+    text: "{years} saal baad bhi wahi jagah, wahi swaad. Aaj bhi har paan Shri Bhagwan Patil ke tareeke se hi banta hai, aur har grahak hamare liye ghar jaisa hai.",
+    textGu: "{years} વર્ષ પછી પણ એ જ જગ્યા અને એ જ સ્વાદ. આજે પણ દરેક પાન શ્રી ભગવાન પાટીલની રીતથી જ બને છે, અને દરેક ગ્રાહક અમારા માટે ઘરના જેવા છે.",
     image: "/images/journey/aaj.webp",
+    current: true,
   },
 ];
 
 export const PAAN_MENU = [
   {
     id: "calcutta-sada-paan",
+    nameGu: "કલકત્તા સાદા પાન",
+    categoryGu: "ક્લાસિક પાન",
+    badgeGu: "બધા બ્લેન્ડ",
+    descriptionGu: "કડક કલકત્તી પાન, શુદ્ધ કાથા-ચૂના સાથે — તમારી પસંદનું રત્ના ૩૨૦, જગત, બાઘબાન ૧૩૮, બાઘબાન ૬૯, બાબા ૧૨૦ અથવા પ્લેન સાદું.",
+    ingredientsGu: ["કલકત્તી પાન", "રત્ના ૩૨૦", "જગત / બાઘબાન ૧૩૮ અને ૬૯", "બાબા ૧૨૦"],
     name: "Calcutta Sada Paan",
-    hindiTag: "कलकत्ता सादा पान",
+    gujaratiTag: "કલકત્તા સાદા પાન",
     category: "Classic Paan",
     badge: "Sab Blends",
     image: "/images/paan/sada-paan.webp",
@@ -115,8 +189,13 @@ export const PAAN_MENU = [
   },
   {
     id: "banarasi-sada-paan",
+    nameGu: "બનારસી સાદા પાન",
+    categoryGu: "ક્લાસિક પાન",
+    badgeGu: "દુકાનનું ક્લાસિક",
+    descriptionGu: "નરમ અને સુગંધીદાર બનારસી પાન, ચોખ્ખા કાથા-ચૂના સાથે — રત્ના ૩૨૦, જગત, બાઘબાન ૧૩૮, બાઘબાન ૬૯, બાબા ૧૨૦ અથવા પ્લેન.",
+    ingredientsGu: ["બનારસી પાન", "રત્ના ૩૨૦", "બાઘબાન ૧૩૮ / ૬૯", "બાબા ૧૨૦"],
     name: "Banarasi Sada Paan",
-    hindiTag: "बनारसी सादा पान",
+    gujaratiTag: "બનારસી સાદા પાન",
     category: "Classic Paan",
     badge: "Dukaan Ka Classic",
     image: "/images/paan/banarasi-leaf.webp",
@@ -133,8 +212,13 @@ export const PAAN_MENU = [
   },
   {
     id: "banarasi-meetha-paan",
+    nameGu: "બનારસી અને સ્પેશિયલ મીઠા પાન",
+    categoryGu: "મીઠા સ્પેશિયલ",
+    badgeGu: "તમાકુ વગર",
+    descriptionGu: "મીઠું સુગંધીદાર બનારસી પાન — શુદ્ધ ગુલાબ ગુલકંદ, મીઠી વરિયાળી, નાળિયેર, ચેરી, ખજૂર, ટુટી-ફ્રુટી અને ચાંદીનો વરખ.",
+    ingredientsGu: ["ગુલાબ ગુલકંદ", "મીઠી વરિયાળી", "નાળિયેર", "ચાંદીનો વરખ"],
     name: "Banarasi & Special Meetha Paan",
-    hindiTag: "बनारसी मीठा पान",
+    gujaratiTag: "બનારસી મીઠા પાન",
     category: "Meetha Specials",
     badge: "Bina Tambakhu",
     image: "/images/paan/meetha-paan.webp",
@@ -146,8 +230,13 @@ export const PAAN_MENU = [
   },
   {
     id: "vagdiya-padika-mava",
+    nameGu: "વગડિયા અને ૧૩૮ પડીકા માવો",
+    categoryGu: "માવો અને સોપારી",
+    badgeGu: "સુરત સ્પેશિયલ",
+    descriptionGu: "અસલી તાજો ઘસેલો વગડિયા માવો અને ૧૩૮ પડીકા માવો — જગત, બાઘબાન ૬૯ અને રત્ના ૩૨૦ બ્લેન્ડ સાથે પણ મળે છે.",
+    ingredientsGu: ["વગડિયા માવો", "૧૩૮ પડીકા", "જગત / બાઘબાન ૬૯", "રત્ના ૩૨૦"],
     name: "Vagdiya & 138 Padika Mava",
-    hindiTag: "वागड़िया व 138 पड़ीका मावा",
+    gujaratiTag: "વગડિયા અને ૧૩૮ પડીકા માવો",
     category: "Mava & Sopari",
     badge: "Surat Special",
     image: "/images/paan/surat-mava.webp",
@@ -159,8 +248,13 @@ export const PAAN_MENU = [
   },
   {
     id: "meetha-mava",
+    nameGu: "મીઠો માવો",
+    categoryGu: "માવો અને સોપારી",
+    badgeGu: "તમાકુ વગર",
+    descriptionGu: "સુરતી સ્ટાઇલ મીઠો માવો — મીઠી વરિયાળી, ગુલકંદ, એલચી અને ઝીણી સોપારીથી બનેલો.",
+    ingredientsGu: ["મીઠો માવો", "મીઠી વરિયાળી", "એલચી", "ગુલકંદ"],
     name: "Meetha Mava",
-    hindiTag: "मीठा मावा",
+    gujaratiTag: "મીઠો માવો",
     category: "Mava & Sopari",
     badge: "Bina Tambakhu",
     image: "/images/paan/meetha-mava.webp",
@@ -172,8 +266,13 @@ export const PAAN_MENU = [
   },
   {
     id: "sopari-varieties",
+    nameGu: "સોપારી કલેક્શન (4 પ્રકારની)",
+    categoryGu: "માવો અને સોપારી",
+    badgeGu: "તાજું કટિંગ",
+    descriptionGu: "દરેક પ્રકારની અસલી સોપારી, રોજ તાજી: કતરી સોપારી, શેકેલી સોપારી, કાચા ટુકડા અને નાગપુરી સોપારી.",
+    ingredientsGu: ["કતરી સોપારી", "શેકેલી સોપારી", "કાચા ટુકડા", "નાગપુરી સોપારી"],
     name: "Sopari Collection (4 Tarah Ki)",
-    hindiTag: "सुपारी स्पेशल वैरायटी",
+    gujaratiTag: "સોપારી સ્પેશિયલ વેરાયટી",
     category: "Mava & Sopari",
     badge: "Taaza Cutting",
     image: "/images/paan/sopari.webp",
@@ -194,6 +293,8 @@ export const CUSTOM_PAAN_OPTIONS = {
   leaves: [
     {
       id: "calcutta",
+      nameGu: "કલકત્તી પાન",
+      noteGu: "કડક અને ક્લાસિક",
       name: "Calcutta Leaf",
       note: "Kadak aur classic",
       color: "#10b981",
@@ -201,6 +302,8 @@ export const CUSTOM_PAAN_OPTIONS = {
     },
     {
       id: "banarasi",
+      nameGu: "બનારસી પાન",
+      noteGu: "નરમ અને સુગંધીદાર",
       name: "Banarasi Leaf",
       note: "Naram aur khushbudaar",
       color: "#22c55e",
@@ -208,6 +311,8 @@ export const CUSTOM_PAAN_OPTIONS = {
     },
     {
       id: "maghai",
+      nameGu: "માવો / સોપારી બાઉલ",
+      noteGu: "વગડિયા, પડીકા અને કટિંગ",
       name: "Mava / Sopari Bowl",
       note: "Vagdiya, Padika & Cutting",
       color: "#d4af37",
@@ -217,6 +322,7 @@ export const CUSTOM_PAAN_OPTIONS = {
   styles: [
     {
       id: "calcutta-sada",
+      nameGu: "કલકત્તા સાદા",
       name: "Calcutta Sada",
       effect: "emerald",
       sweet: 10,
@@ -226,6 +332,7 @@ export const CUSTOM_PAAN_OPTIONS = {
     },
     {
       id: "banarasi-sada",
+      nameGu: "બનારસી સાદા",
       name: "Banarasi Sada",
       effect: "spices",
       sweet: 15,
@@ -235,6 +342,7 @@ export const CUSTOM_PAAN_OPTIONS = {
     },
     {
       id: "meetha",
+      nameGu: "મીઠા પાન / માવો",
       name: "Meetha Paan / Mava",
       effect: "gold",
       sweet: 72,
@@ -244,6 +352,7 @@ export const CUSTOM_PAAN_OPTIONS = {
     },
     {
       id: "mava",
+      nameGu: "વગડિયા / ૧૩૮ પડીકા માવો",
       name: "Vagdiya / 138 Padika Mava",
       effect: "mava",
       sweet: 15,
@@ -253,21 +362,27 @@ export const CUSTOM_PAAN_OPTIONS = {
     },
   ],
   toppings: [
-    { id: "ratna-320", name: "Ratna 320", sweet: 0, fresh: 8, richness: 32 },
-    { id: "jagat", name: "Jagat", sweet: 0, fresh: 10, richness: 25 },
-    { id: "baghban-138", name: "Baghban 138", sweet: 5, fresh: 10, richness: 28 },
-    { id: "baghban-69", name: "Baghban 69", sweet: 5, fresh: 10, richness: 25 },
-    { id: "baba-120", name: "Baba 120", sweet: 0, fresh: 8, richness: 30 },
-    { id: "katri-sekeli", name: "Katri / Sekeli Sopari", sweet: 5, fresh: 15, richness: 22 },
-    { id: "kaccha-nagpuri", name: "Kaccha Tukda / Nagpuri", sweet: 0, fresh: 15, richness: 24 },
-    { id: "gulkand", name: "Rose Gulkand & Saunf", sweet: 25, fresh: 20, richness: 15 },
-    { id: "vark", name: "Kesar & Silver Vark", sweet: 10, fresh: 12, richness: 18 },
+    { id: "ratna-320", name: "Ratna 320", nameGu: "રત્ના ૩૨૦", sweet: 0, fresh: 8, richness: 32 },
+    { id: "jagat", name: "Jagat", nameGu: "જગત", sweet: 0, fresh: 10, richness: 25 },
+    { id: "baghban-138", name: "Baghban 138", nameGu: "બાઘબાન ૧૩૮", sweet: 5, fresh: 10, richness: 28 },
+    { id: "baghban-69", name: "Baghban 69", nameGu: "બાઘબાન ૬૯", sweet: 5, fresh: 10, richness: 25 },
+    { id: "baba-120", name: "Baba 120", nameGu: "બાબા ૧૨૦", sweet: 0, fresh: 8, richness: 30 },
+    { id: "katri-sekeli", name: "Katri / Sekeli Sopari", nameGu: "કતરી / શેકેલી સોપારી", sweet: 5, fresh: 15, richness: 22 },
+    { id: "kaccha-nagpuri", name: "Kaccha Tukda / Nagpuri", nameGu: "કાચા ટુકડા / નાગપુરી", sweet: 0, fresh: 15, richness: 24 },
+    { id: "gulkand", name: "Rose Gulkand & Saunf", nameGu: "ગુલાબ ગુલકંદ અને વરિયાળી", sweet: 25, fresh: 20, richness: 15 },
+    { id: "vark", name: "Kesar & Silver Vark", nameGu: "કેસર અને ચાંદીનો વરખ", sweet: 10, fresh: 12, richness: 18 },
   ],
 };
 
 export const COLD_DRINKS = [
   {
     id: "thums-up",
+    nameGu: "Thums Up (ગ્લાસ, બોટલ અને સેશે)",
+    subtitleGu: "તોફાની કોલા • દરેક સાઇઝ ઠંડી",
+    sizesAvailableGu: "ઠંડી કાચની બોટલ • 250ml / 750ml / 2.25L બોટલ • કેન",
+    badgeGu: "સૌથી વધુ વેચાતી",
+    descriptionGu: "બરફ જેવી ઠંડી Thums Up — કાચની બોટલ, દરેક સાઇઝની PET બોટલ અને કેન, સીધી ડીપ-ચિલરમાંથી.",
+    notesGu: ["ઠંડી કાચની બોટલ", "PET બોટલ", "કેન અને પાર્ટી પેક"],
     name: "Thums Up (Glass, Bottle & Sachet)",
     subtitle: "Toofani Cola • Har Size Thanda",
     sizesAvailable: "Thandi Glass Bottle • 250ml / 750ml / 2.25L Bottle • Can",
@@ -282,6 +397,12 @@ export const COLD_DRINKS = [
   },
   {
     id: "sprite",
+    nameGu: "Sprite અને Limca",
+    subtitleGu: "લીંબુવાળો સ્વાદ • કાચ અને PET બોટલ",
+    sizesAvailableGu: "ઠંડી કાચની બોટલ • 250ml / 750ml / 2.25L બોટલ • કેન",
+    badgeGu: "હંમેશા ઠંડી",
+    descriptionGu: "એકદમ ઠંડી Sprite અને ખાટી-મીઠી Limca — કાચની બોટલ, કેન, નાની બોટલ અને ફેમિલી સાઇઝ PET બોટલ.",
+    notesGu: ["ઠંડી કાચની બોટલ અને કેન", "PET બોટલ", "તાજગીભર્યું લીંબુ"],
     name: "Sprite & Limca",
     subtitle: "Nimbu Wala Taste • Glass & PET Bottle",
     sizesAvailable: "Thandi Glass Bottle • 250ml / 750ml / 2.25L Bottle • Can",
@@ -296,6 +417,11 @@ export const COLD_DRINKS = [
   },
   {
     id: "coca-cola-pepsi",
+    nameGu: "Coca-Cola, Pepsi અને જીરા સોડા",
+    subtitleGu: "ક્લાસિક કોલા અને પાચક મસાલા જીરા",
+    sizesAvailableGu: "કાચની બોટલ • 250ml / 750ml બોટલ • સેશે ડ્રિંક મિક્સ",
+    descriptionGu: "ઠંડી Coca-Cola, Pepsi, RimZim / Lahori જીરા બોટલ, અને ઇન્સ્ટન્ટ સેશે (Jaljeera, Rasna, Tang) — હંમેશા તૈયાર.",
+    notesGu: ["કાચ અને PET બોટલ", "જીરા સોડા", "કોલ્ડ ડ્રિંક સેશે"],
     name: "Coca-Cola, Pepsi & Jeera Soda",
     subtitle: "Classic Cola & Hajme Wala Masala Jeera",
     sizesAvailable: "Glass Bottle • 250ml / 750ml Bottle • Sachet Drink Mix",
@@ -309,6 +435,12 @@ export const COLD_DRINKS = [
   },
   {
     id: "maaza-frooti-sachet",
+    nameGu: "Maaza, Frooti અને સેશે પેક",
+    subtitleGu: "કેરીવાળા ડ્રિંક્સ • બોટલ, ટેટ્રા અને સેશે",
+    sizesAvailableGu: "સેશે / ટેટ્રા પેક • કાચની બોટલ • 600ml / 1.2L બોટલ",
+    badgeGu: "સૌની પસંદ",
+    descriptionGu: "ઠંડી Maaza, Frooti, Appy Fizz, Amul Kool, અને સેશે તથા કાચ/PET બોટલ — ઝટ લો અને ચાલો.",
+    notesGu: ["કાચ અને PET બોટલ", "ટેટ્રા અને સેશે", "ઠંડું Bisleri પાણી"],
     name: "Maaza, Frooti & Sachet Packs",
     subtitle: "Aam Wale Drinks • Bottle, Tetra & Sachet",
     sizesAvailable: "Sachet / Tetra Pack • Glass Bottle • 600ml / 1.2L Bottle",
@@ -323,6 +455,11 @@ export const COLD_DRINKS = [
   },
   {
     id: "energy-drinks-range",
+    nameGu: "એનર્જી ડ્રિંક્સ (સસ્તાથી પ્રીમિયમ સુધી)",
+    sizesAvailableGu: "₹20 વાળી Sting અને Hell થી લઈને પ્રીમિયમ Red Bull અને Monster સુધી",
+    badgeGu: "આખી રેન્જ",
+    descriptionGu: "દરેક બજેટની એનર્જી ડ્રિંક — સસ્તી Sting અને Hell Energy થી લઈને પ્રીમિયમ Red Bull અને Monster સુધી, બધી બરફ જેવી ઠંડી.",
+    notesGu: ["Sting (સસ્તી)", "Hell Energy", "Red Bull અને Monster (પ્રીમિયમ)"],
     name: "Energy Drinks (Sasta Se Premium Tak)",
     subtitle: "Sting • Hell Energy • Red Bull • Monster",
     sizesAvailable: "₹20 wale Sting & Hell se lekar Premium Red Bull & Monster tak",
@@ -340,6 +477,11 @@ export const COLD_DRINKS = [
 export const ESSENTIALS_MENU = [
   {
     id: "attar-perfumes",
+    nameGu: "અત્તર, Denver અને Metron London પરફ્યુમ",
+    categoryGu: "અત્તર અને પરફ્યુમ",
+    badgeGu: "અસલી સુગંધ",
+    descriptionGu: "લાંબો સમય ટકે એવા અત્તર રોલ-ઓન, Metron London White, Denver ડિઓ અને Hamilton પોકેટ પરફ્યુમ, Fogg અને Wild Stone — બધું દુકાને તૈયાર.",
+    tagsGu: ["અત્તર રોલ-ઓન", "Metron London", "Denver", "પોકેટ પરફ્યુમ"],
     name: "Attar, Denver & Metron London Perfumes",
     category: "Attar & Perfumes",
     badge: "Asli Khushbu",
@@ -351,6 +493,11 @@ export const ESSENTIALS_MENU = [
   },
   {
     id: "leather-belts",
+    nameGu: "જેન્ટ્સ બેલ્ટ — ફોર્મલ, કેઝ્યુઅલ અને રિવર્સિબલ",
+    categoryGu: "બેલ્ટ અને પર્સ",
+    badgeGu: "સરસ ક્વોલિટી",
+    descriptionGu: "અસલી લેધરના બેલ્ટ, કાળા અને બ્રાઉનમાં — ફોર્મલ બકલ, કેઝ્યુઅલ સ્ટાઇલ અને બંને બાજુ વાપરી શકાય એવા રિવર્સિબલ બેલ્ટ.",
+    tagsGu: ["ફોર્મલ કાળો", "કેઝ્યુઅલ બ્રાઉન", "રિવર્સિબલ"],
     name: "Gents Belt — Formal, Casual & Reversible",
     category: "Belts & Purses",
     badge: "Badhiya Quality",
@@ -362,6 +509,11 @@ export const ESSENTIALS_MENU = [
   },
   {
     id: "mens-purses-wallets",
+    nameGu: "જેન્ટ્સ વૉલેટ અને પર્સ",
+    categoryGu: "બેલ્ટ અને પર્સ",
+    badgeGu: "રોજ માટે",
+    descriptionGu: "લેધરના બાય-ફોલ્ડ વૉલેટ — કાળા, બ્રાઉન અને બે-રંગી, કાર્ડ સ્લોટ અને નોટ પોકેટ સાથે.",
+    tagsGu: ["બાય-ફોલ્ડ", "કાર્ડ સ્લોટ", "કાળો / બ્રાઉન / બે-રંગી"],
     name: "Gents Wallet & Purse",
     category: "Belts & Purses",
     badge: "Roz Ke Liye",
@@ -373,6 +525,10 @@ export const ESSENTIALS_MENU = [
   },
   {
     id: "cadbury-chocolates",
+    nameGu: "Dairy Milk, KitKat અને 5 Star",
+    categoryGu: "ચોકલેટ અને Balaji",
+    badgeGu: "ઠંડો સ્ટોક",
+    descriptionGu: "Cadbury Dairy Milk, Nestlé KitKat અને Cadbury 5 Star — સાથે Silk અને Perk — ચોકલેટ કૂલરમાં તાજી રાખેલી.",
     name: "Dairy Milk, KitKat & 5 Star",
     category: "Chocolates & Balaji",
     badge: "Thanda Stock",
@@ -384,6 +540,10 @@ export const ESSENTIALS_MENU = [
   },
   {
     id: "pulse-kaju-chocolates",
+    nameGu: "Pulse, Mango Bite અને Kaccha Mango Bite",
+    categoryGu: "ચોકલેટ અને Balaji",
+    badgeGu: "સૌની ફેવરિટ",
+    descriptionGu: "Pass Pass Pulse કાચી કેરી, Parle Mango Bite અને Kaccha Mango Bite — સાથે Eclairs, Center Fresh અને Happydent પણ.",
     name: "Pulse, Mango Bite & Kaccha Mango Bite",
     category: "Chocolates & Balaji",
     badge: "Sabki Favourite",
@@ -395,6 +555,10 @@ export const ESSENTIALS_MENU = [
   },
   {
     id: "balaji-wafers",
+    nameGu: "Balaji વેફર્સ (બધા ફ્લેવર)",
+    categoryGu: "ચોકલેટ અને Balaji",
+    badgeGu: "ફક્ત Balaji",
+    descriptionGu: "આખી Balaji રેન્જ — Crunchex Chilli Tadka, Crunchem Simply Salted, Peri Peri અને Cream & Onion, Chataka Pataka Masala Masti અને Wheelos.",
     name: "Balaji Wafers (Sab Flavour)",
     category: "Chocolates & Balaji",
     badge: "Sirf Balaji",
@@ -406,6 +570,10 @@ export const ESSENTIALS_MENU = [
   },
   {
     id: "pan-masala-tambakhu",
+    nameGu: "પાન મસાલા અને તમાકુ",
+    categoryGu: "બીડી અને સિગારેટ",
+    badgeGu: "દુકાને મળે છે",
+    descriptionGu: "Vimal, Karamchand, Tansen, Rajnigandha, Baba Nauratan, રત્ના ૩૨૦, જગત, બાઘબાન ૧૩૮ અને ૬૯ — બધી વેરાયટી દુકાને મળે છે.",
     name: "Pan Masala & Tambakhu",
     category: "Bidi & Cigarette",
     badge: "Dukaan Par Milta Hai",
@@ -417,6 +585,11 @@ export const ESSENTIALS_MENU = [
   },
   {
     id: "bidis-collection",
+    nameGu: "જાણીતી બીડી",
+    categoryGu: "બીડી અને સિગારેટ",
+    badgeGu: "દુકાને મળે છે",
+    descriptionGu: "30 નંબર, જસવંત છાપ ટેલિફોન, ભાઈ ભાઈ સ્પેશિયલ, શિવાજી અને મુક્તા બીડી — રોજ તાજા બંડલ.",
+    tagsGu: ["30 નંબર", "ટેલિફોન", "ભાઈ ભાઈ સ્પેશિયલ", "શિવાજી", "મુક્તા"],
     name: "Mashhoor Bidi",
     category: "Bidi & Cigarette",
     badge: "Dukaan Par Milta Hai",
@@ -428,6 +601,10 @@ export const ESSENTIALS_MENU = [
   },
   {
     id: "all-cigarettes",
+    nameGu: "સિગારેટ",
+    categoryGu: "બીડી અને સિગારેટ",
+    badgeGu: "દુકાને મળે છે",
+    descriptionGu: "Gold Flake Premium, Four Square Special, Classic અને Marlboro (Gold, Gold Advance, Fuse Beyond અને Clove Mix) — પેકેટ અને છૂટી બંને મળે છે.",
     name: "Cigarette",
     category: "Bidi & Cigarette",
     badge: "Dukaan Par Milta Hai",
@@ -442,6 +619,10 @@ export const ESSENTIALS_MENU = [
 export const PAIRINGS = [
   {
     id: "sada-mava-thumsup",
+    nameGu: "સાદા પાન, માવો અને Thums Up",
+    taglineGu: "નવાગામ, ડિંડોલીની રોજની પસંદ",
+    badgeGu: "રોજનું ક્લાસિક",
+    itemsGu: ["કલકત્તા અને બનારસી સાદા (રત્ના ૩૨૦, જગત, બાઘબાન ૧૩૮/૬૯, બાબા ૧૨૦)", "વગડિયા અને ૧૩૮ પડીકા માવો, સાથે કતરી / શેકેલી / નાગપુરી સોપારી", "સાથે ઠંડી કાચની કે બોટલવાળી Thums Up અને Sprite"],
     name: "Sada Paan, Mava & Thums Up",
     tagline: "Navagam, Dindoli ki roz ki pasand",
     items: [
@@ -454,6 +635,10 @@ export const PAIRINGS = [
   },
   {
     id: "meetha-energy-chill",
+    nameGu: "મીઠા પાન, Cadbury અને એનર્જી",
+    taglineGu: "મીઠું પણ, ઠંડું પણ",
+    badgeGu: "આખો દિવસ તાજગી",
+    itemsGu: ["તમાકુ વગરનું બનારસી મીઠું પાન અને મીઠો માવો", "Cadbury Dairy Milk, KitKat, 5 Star, Pulse, કાજુ ફ્લેવર અને Balaji વેફર્સ", "Sting અને Hell થી લઈને Red Bull સુધી એનર્જી ડ્રિંક્સ"],
     name: "Meetha Paan, Cadbury & Energy",
     tagline: "Meetha bhi, thanda bhi",
     items: [
@@ -466,6 +651,10 @@ export const PAIRINGS = [
   },
   {
     id: "all-in-one-stop",
+    nameGu: "પરફ્યુમ, બેલ્ટ, પર્સ અને બીડી-સિગારેટ",
+    taglineGu: "ફક્ત પાન સેન્ટર નહીં, એનાથી પણ વધારે",
+    badgeGu: "બધું એક જ છત નીચે",
+    itemsGu: ["અત્તર, Denver, Metron London પરફ્યુમ, લેધર બેલ્ટ અને પર્સ", "Vimal, Karamchand, Tansen, Rajnigandha, Baba Nauratan", "દરેક પ્રકારની બીડી અને સિગારેટ"],
     name: "Perfume, Belt, Purse & Bidi-Cigarette",
     tagline: "Sirf pan center nahi, usse bhi zyada",
     items: [

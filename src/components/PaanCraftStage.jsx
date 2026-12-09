@@ -4,6 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { RotateCcw } from "lucide-react";
+import { CUSTOM_PAAN_OPTIONS } from "@/data/menu";
+import { T } from "./T";
 
 export function PaanCraftStage({
   leafName,
@@ -12,8 +14,18 @@ export function PaanCraftStage({
   styleEffect,
   previewImage,
   toppings,
+  leafNameGu,
+  styleNameGu,
 }) {
   const [replayCount, setReplayCount] = useState(0);
+
+  // Gujarati names: use props if the parent passes them, else look them up in the data.
+  const styleGu =
+    styleNameGu ??
+    CUSTOM_PAAN_OPTIONS.styles.find((s) => s.id === styleId)?.nameGu;
+  const leafGu =
+    leafNameGu ??
+    CUSTOM_PAAN_OPTIONS.leaves.find((l) => l.name === leafName)?.nameGu;
 
   const tintOverlay =
     styleEffect === "emerald"
@@ -39,6 +51,7 @@ export function PaanCraftStage({
             src={previewImage || "/images/paan/sada-paan.webp"}
             alt={`${styleName} crafted at Shiv Shakti Pan Center`}
             fill
+            quality={90}
             sizes="(min-width: 1024px) 420px, 100vw"
             className="object-cover"
           />
@@ -50,7 +63,8 @@ export function PaanCraftStage({
       <div className="absolute top-3 right-3 left-3 z-20 flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/65 px-3 py-1 text-[10px] font-semibold tracking-wide text-zinc-200 backdrop-blur-md">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-          Haath Se Taaza Bana • {styleName}
+          <T hi="Haath Se Taaza Bana" gu="હાથે તાજું બનાવેલું" /> •{" "}
+          <T hi={styleName} gu={styleGu} />
         </span>
 
         <button
@@ -59,13 +73,15 @@ export function PaanCraftStage({
           className="inline-flex items-center gap-1.5 rounded-full border border-[#d4af37]/45 bg-black/70 px-3 py-1 text-[10px] font-bold text-[#fde68a] backdrop-blur-md transition hover:bg-[#d4af37] hover:text-black cursor-pointer"
         >
           <RotateCcw className="h-3 w-3" />
-          <span>Dobara Dekhiye</span>
+          <span>
+            <T hi="Dobara Dekhiye" gu="ફરી જુઓ" />
+          </span>
         </button>
       </div>
 
       <div className="absolute right-3 bottom-3 left-3 z-20">
         <p className="font-display text-lg font-bold text-white sm:text-xl">
-          {styleName} • {leafName}
+          <T hi={styleName} gu={styleGu} /> • <T hi={leafName} gu={leafGu} />
         </p>
         <div className="mt-1.5 flex flex-wrap gap-1.5">
           {toppings.map((t) => (
@@ -73,7 +89,7 @@ export function PaanCraftStage({
               key={t.id}
               className="rounded-full border border-white/15 bg-black/65 px-2.5 py-0.5 text-[10px] font-medium text-[#fde68a] backdrop-blur-md"
             >
-              {t.name}
+              <T hi={t.name} gu={t.nameGu} />
             </span>
           ))}
         </div>

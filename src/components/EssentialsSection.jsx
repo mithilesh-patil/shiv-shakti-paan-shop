@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { CheckCircle2, ShoppingBag, Sparkles } from "lucide-react";
 import { ESSENTIALS_MENU } from "@/data/menu";
+import { T } from "./T";
 
 const CATEGORIES = [
   "All",
@@ -13,6 +14,15 @@ const CATEGORIES = [
   "Chocolates & Balaji",
   "Bidi & Cigarette",
 ];
+
+// Display-only Gujarati labels for the filter tabs (filter values stay Hinglish).
+const CATEGORY_GU = {
+  All: "બધું",
+  "Attar & Perfumes": "અત્તર અને પરફ્યુમ",
+  "Belts & Purses": "બેલ્ટ અને પર્સ",
+  "Chocolates & Balaji": "ચોકલેટ અને Balaji",
+  "Bidi & Cigarette": "બીડી અને સિગારેટ",
+};
 
 export function EssentialsSection() {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -31,19 +41,23 @@ export function EssentialsSection() {
         <div className="mb-12 flex flex-col justify-between gap-6">
           <div>
             <p className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.28em] text-[#d4af37] uppercase">
-              <ShoppingBag className="h-3.5 w-3.5" /> Dukaan Ka Poora Saman
+              <ShoppingBag className="h-3.5 w-3.5" />{" "}
+              <T hi="Dukaan Ka Poora Saman" gu="દુકાનનો બધો સામાન" />
             </p>
             <h2 className="font-display mt-2 text-4xl font-bold text-white sm:text-5xl">
-              Attar, Perfume, Belt,{" "}
+              <T hi="Attar, Perfume, Belt," gu="અત્તર, પરફ્યુમ, બેલ્ટ," />{" "}
               <span className="text-gold-shimmer">
-                Cadbury, Balaji &amp; Bidi-Cigarette
+                <T
+                  hi="Cadbury, Balaji & Bidi-Cigarette"
+                  gu="Cadbury, Balaji અને બીડી-સિગારેટ"
+                />
               </span>
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400">
-              Attar, Denver &amp; Metron London perfume, leather belt &amp;
-              purse, Cadbury Dairy Milk / KitKat / 5 Star, Pulse &amp; Mango
-              Bite, Balaji Wafers, aur Pan Masala, Tambakhu, Bidi &amp;
-              Cigarette — sab kuch ek hi saaf-suthri dukaan par.
+              <T
+                hi="Attar, Denver & Metron London perfume, leather belt & purse, Cadbury Dairy Milk / KitKat / 5 Star, Pulse & Mango Bite, Balaji Wafers, aur Pan Masala, Tambakhu, Bidi & Cigarette — sab kuch ek hi saaf-suthri dukaan par."
+                gu="અત્તર, Denver અને Metron London પરફ્યુમ, લેધર બેલ્ટ અને પર્સ, Cadbury Dairy Milk / KitKat / 5 Star, Pulse અને Mango Bite, Balaji વેફર્સ, અને પાન મસાલા, તમાકુ, બીડી અને સિગારેટ — બધું એક જ ચોખ્ખી દુકાને."
+              />
             </p>
           </div>
 
@@ -70,7 +84,9 @@ export function EssentialsSection() {
                       className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#f6e27a]"
                     />
                   )}
-                  <span className="relative z-10">{category}</span>
+                  <span className="relative z-10">
+                    <T hi={category} gu={CATEGORY_GU[category]} />
+                  </span>
                 </button>
               );
             })}
@@ -94,40 +110,41 @@ export function EssentialsSection() {
                   src={item.image}
                   alt={item.name}
                   fill
+                  quality={90}
                   sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#060d09] via-[#060d09]/25 to-transparent" />
                 {item.badge && (
                   <span className="absolute top-3 right-3 rounded-full border border-[#d4af37]/45 bg-black/80 px-3 py-1 text-[10px] font-bold text-[#fde68a] uppercase backdrop-blur-md">
-                    {item.badge}
+                    <T hi={item.badge} gu={item.badgeGu} />
                   </span>
                 )}
                 <span
                   className="absolute bottom-3 left-4 text-[10px] font-semibold tracking-widest uppercase"
                   style={{ color: item.accent }}
                 >
-                  {item.category}
+                  <T hi={item.category} gu={item.categoryGu} />
                 </span>
               </div>
 
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
                   <h3 className="font-display text-2xl font-bold text-white">
-                    {item.name}
+                    <T hi={item.name} gu={item.nameGu} />
                   </h3>
 
                   <p className="mt-3 text-sm leading-relaxed text-zinc-300">
-                    {item.description}
+                    <T hi={item.description} gu={item.descriptionGu} />
                   </p>
 
                   <div className="mt-5 flex flex-wrap gap-1.5">
-                    {item.tags.map((tag) => (
+                    {item.tags.map((tag, i) => (
                       <span
                         key={tag}
                         className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] text-zinc-300"
                       >
-                        {tag}
+                        <T hi={tag} gu={item.tagsGu?.[i]} />
                       </span>
                     ))}
                   </div>
@@ -136,9 +153,11 @@ export function EssentialsSection() {
                 <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs">
                   <span className="inline-flex items-center gap-1.5 font-medium text-emerald-300">
                     <CheckCircle2 className="h-3.5 w-3.5" />
-                    Dukaan Par Milta Hai
+                    <T hi="Dukaan Par Milta Hai" gu="દુકાને મળે છે" />
                   </span>
-                  <span className="text-zinc-400">7 AM – 11 PM</span>
+                  <span className="text-zinc-400">
+                    <T hi="7 AM – 11 PM" gu="સવારે 7 – રાત્રે 11" />
+                  </span>
                 </div>
               </div>
             </motion.article>
@@ -149,8 +168,10 @@ export function EssentialsSection() {
           <div className="flex items-center gap-2">
             <Sparkles className="h-3.5 w-3.5 text-[#d4af37]" />
             <span>
-              Sabhi products 100% original aur fresh stock — Navagam, Dindoli wali dukaan par
-              aakar zaroor dekhiye.
+              <T
+                hi="Sabhi products 100% original aur fresh stock — Navagam, Dindoli wali dukaan par aakar zaroor dekhiye."
+                gu="બધી પ્રોડક્ટ 100% અસલી અને તાજો સ્ટોક — નવાગામ, ડિંડોલીવાળી દુકાને આવીને જરૂર જુઓ."
+              />
             </span>
           </div>
         </div>

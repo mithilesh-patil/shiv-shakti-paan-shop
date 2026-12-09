@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Check, Leaf, MapPin } from "lucide-react";
 import { CUSTOM_PAAN_OPTIONS, SHOP_INFO } from "@/data/menu";
 import { PaanCraftStage } from "./PaanCraftStage";
+import { T } from "./T";
 
 export function PaanStudio() {
   const [selectedLeaf, setSelectedLeaf] = useState(CUSTOM_PAAN_OPTIONS.leaves[0]);
@@ -57,6 +58,7 @@ export function PaanStudio() {
           border: "border-amber-400/40",
           badge: "bg-amber-500/20 text-amber-200",
           label: "Vagdiya & 138 Padika Mava",
+          labelGu: "વગડિયા અને ૧૩૮ પડીકા માવો",
         };
       case "spices":
         return {
@@ -64,6 +66,7 @@ export function PaanStudio() {
           border: "border-rose-400/35",
           badge: "bg-rose-500/20 text-rose-200",
           label: "Banarasi Sada Parampara",
+          labelGu: "બનારસી સાદા પરંપરા",
         };
       case "emerald":
         return {
@@ -71,6 +74,7 @@ export function PaanStudio() {
           border: "border-emerald-400/35",
           badge: "bg-emerald-500/20 text-emerald-200",
           label: "Kadak Calcutta Sada",
+          labelGu: "કડક કલકત્તા સાદા",
         };
       default:
         return {
@@ -78,6 +82,7 @@ export function PaanStudio() {
           border: "border-[#d4af37]/40",
           badge: "bg-[#d4af37]/20 text-[#fde68a]",
           label: "Shuddh Gulab Gulkand",
+          labelGu: "શુદ્ધ ગુલાબ ગુલકંદ",
         };
     }
   }, [selectedStyle]);
@@ -93,16 +98,20 @@ export function PaanStudio() {
         <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <p className="text-xs font-semibold tracking-[0.28em] text-[#d4af37] uppercase">
-              Apna Paan Khud Banaiye
+              <T hi="Apna Paan Khud Banaiye" gu="તમારું પાન જાતે બનાવો" />
             </p>
             <h2 className="font-display mt-2 text-4xl font-bold text-white sm:text-5xl">
-              Apni Pasand Ka{" "}
-              <span className="text-gold-shimmer">Paan, Mava &amp; Sopari</span>
+              <T
+                hi={<>Apni Pasand Ka{" "}<span className="text-gold-shimmer">Paan, Mava &amp; Sopari</span></>}
+                gu={<>તમારી પસંદનાં{" "}<span className="text-gold-shimmer">પાન, માવો અને સોપારી</span></>}
+              />
             </h2>
           </div>
           <p className="max-w-md text-sm text-zinc-400">
-            Dekhiye hamari dukaan par kaun-kaun se patte, mava, sopari
-            (Katri, Sekeli, Kaccha Tukda, Nagpuri) aur blends milte hain.
+            <T
+              hi="Dekhiye hamari dukaan par kaun-kaun se patte, mava, sopari (Katri, Sekeli, Kaccha Tukda, Nagpuri) aur blends milte hain."
+              gu="જુઓ અમારી દુકાને કયાં કયાં પાન, માવો, સોપારી (કતરી, શેકેલી, કાચા ટુકડા, નાગપુરી) અને બ્લેન્ડ મળે છે."
+            />
           </p>
         </div>
 
@@ -111,10 +120,10 @@ export function PaanStudio() {
             <div className="glass-card rounded-3xl p-5 sm:p-6">
               <div className="mb-4 flex items-center justify-between">
                 <span className="text-xs font-bold tracking-[0.2em] text-emerald-300 uppercase">
-                  01 / Patta Chuniye
+                  01 / <T hi="Patta Chuniye" gu="પાન પસંદ કરો" />
                 </span>
                 <span className="text-xs text-zinc-400">
-                  Roz taaze patte aur mava
+                  <T hi="Roz taaze patte aur mava" gu="રોજ તાજાં પાન અને માવો" />
                 </span>
               </div>
               <div className="grid gap-3 sm:grid-cols-3">
@@ -136,9 +145,11 @@ export function PaanStudio() {
                         style={{ backgroundColor: leaf.color }}
                       />
                       <p className="mt-2.5 text-sm font-bold text-white">
-                        {leaf.name}
+                        <T hi={leaf.name} gu={leaf.nameGu} />
                       </p>
-                      <p className="mt-0.5 text-xs text-zinc-400">{leaf.note}</p>
+                      <p className="mt-0.5 text-xs text-zinc-400">
+                        <T hi={leaf.note} gu={leaf.noteGu} />
+                      </p>
                     </button>
                   );
                 })}
@@ -148,10 +159,10 @@ export function PaanStudio() {
             <div className="glass-card rounded-3xl p-5 sm:p-6">
               <div className="mb-4 flex items-center justify-between">
                 <span className="text-xs font-bold tracking-[0.2em] text-emerald-300 uppercase">
-                  02 / Paan ya Mava Ka Type
+                  02 / <T hi="Paan ya Mava Ka Type" gu="પાન કે માવાનો પ્રકાર" />
                 </span>
                 <span className="text-xs text-zinc-400">
-                  Sada, Meetha, Vagdiya ya Padika Mava
+                  <T hi="Sada, Meetha, Vagdiya ya Padika Mava" gu="સાદા, મીઠા, વગડિયા કે પડીકા માવો" />
                 </span>
               </div>
               <div className="flex flex-wrap gap-2.5">
@@ -169,7 +180,9 @@ export function PaanStudio() {
                       }`}
                     >
                       <Leaf className="h-3.5 w-3.5 text-emerald-400" />
-                      <span>{style.name}</span>
+                      <span>
+                        <T hi={style.name} gu={style.nameGu} />
+                      </span>
                     </button>
                   );
                 })}
@@ -179,10 +192,10 @@ export function PaanStudio() {
             <div className="glass-card rounded-3xl p-5 sm:p-6">
               <div className="mb-4 flex items-center justify-between">
                 <span className="text-xs font-bold tracking-[0.2em] text-emerald-300 uppercase">
-                  03 / Blend, Sopari aur Masala
+                  03 / <T hi="Blend, Sopari aur Masala" gu="બ્લેન્ડ, સોપારી અને મસાલો" />
                 </span>
                 <span className="text-xs text-zinc-400">
-                  Apni pasand ke blend chuniye
+                  <T hi="Apni pasand ke blend chuniye" gu="તમારી પસંદના બ્લેન્ડ પસંદ કરો" />
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -199,7 +212,9 @@ export function PaanStudio() {
                           : "border-white/10 bg-white/[0.02] text-zinc-400 hover:border-white/25"
                       }`}
                     >
-                      <span className="font-semibold">{topping.name}</span>
+                      <span className="font-semibold">
+                        <T hi={topping.name} gu={topping.nameGu} />
+                      </span>
                       <div
                         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                           checked
@@ -233,10 +248,10 @@ export function PaanStudio() {
                   <span
                     className={`rounded-full px-3 py-1 text-[11px] font-semibold tracking-wider uppercase ${auraTheme.badge}`}
                   >
-                    {auraTheme.label}
+                    <T hi={auraTheme.label} gu={auraTheme.labelGu} />
                   </span>
                   <span className="font-mono-price text-xs text-zinc-400">
-                    AAPKA PAAN
+                    <T hi="AAPKA PAAN" gu="તમારું પાન" />
                   </span>
                 </div>
 
@@ -254,23 +269,28 @@ export function PaanStudio() {
                   {[
                     {
                       label: "Mithaas",
+                      labelGu: "મીઠાશ",
                       value: tasteMetrics.sweet,
                       barClass: "from-rose-500 to-amber-300",
                     },
                     {
                       label: "Taazgi",
+                      labelGu: "તાજગી",
                       value: tasteMetrics.fresh,
                       barClass: "from-emerald-400 to-teal-300",
                     },
                     {
                       label: "Swaad",
+                      labelGu: "ભરપૂર સ્વાદ",
                       value: tasteMetrics.richness,
                       barClass: "from-amber-500 to-yellow-300",
                     },
                   ].map((meter) => (
                     <div key={meter.label}>
                       <div className="mb-1 flex justify-between text-xs">
-                        <span className="text-zinc-300">{meter.label}</span>
+                        <span className="text-zinc-300">
+                          <T hi={meter.label} gu={meter.labelGu} />
+                        </span>
                         <span className="font-mono-price text-zinc-400">
                           {meter.value}%
                         </span>
@@ -294,10 +314,10 @@ export function PaanStudio() {
                 <div className="mt-7 flex items-center justify-between gap-3 border-t border-white/10 pt-5">
                   <div>
                     <p className="text-xs font-semibold text-emerald-300">
-                      Dukaan Par Taaza Banta Hai
+                      <T hi="Dukaan Par Taaza Banta Hai" gu="દુકાને તાજું બને છે" />
                     </p>
                     <p className="text-[11px] text-zinc-400">
-                      Navagam, Dindoli Rd, Surat
+                      <T hi="Navagam, Dindoli Rd, Surat" gu="નવાગામ, ડિંડોલી રોડ, સુરત" />
                     </p>
                   </div>
 
@@ -308,7 +328,9 @@ export function PaanStudio() {
                     className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#d4af37] to-[#f6e27a] px-5 py-3 text-xs font-bold text-black shadow-[0_0_25px_rgba(212,175,55,0.3)] transition hover:scale-[1.03]"
                   >
                     <MapPin className="h-3.5 w-3.5" />
-                    <span>Visit Shop</span>
+                    <span>
+                      <T hi="Visit Shop" gu="દુકાને આવો" />
+                    </span>
                   </a>
                 </div>
               </div>

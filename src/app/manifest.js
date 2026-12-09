@@ -2,7 +2,7 @@ export default function manifest() {
   return {
     name: "Shiv Shakti Pan Center",
     short_name: "Shiv Shakti",
-    description: "Navagam, Dindoli ki sabse purani pan ki dukaan — 30+ saal se.",
+    description: "Navagam, Dindoli ki sabse purani pan ki dukaan — 1986 se.",
     start_url: "/",
     display: "standalone",
     background_color: "#050b08",

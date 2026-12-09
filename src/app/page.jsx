@@ -9,7 +9,7 @@ import { EssentialsSection } from "@/components/EssentialsSection";
 import { CombosSection } from "@/components/CombosSection";
 import { ReviewsAndFooter } from "@/components/ReviewsAndFooter";
 import { RealTimeEffects } from "@/components/RealTimeEffects";
-import { FAQS, SHOP_INFO } from "@/data/menu";
+import { FAQS, FOUNDED_YEAR, SHOP_INFO } from "@/data/menu";
 import { FaqSection } from "@/components/FaqSection";
 import { SITE_URL } from "@/lib/site";
 
@@ -19,8 +19,10 @@ const localBusinessJsonLd = {
   "@type": "Store",
   "@id": `${SITE_URL}/#store`,
   name: SHOP_INFO.name,
-  description: "Navagam, Dindoli ki sabse purani pan ki dukaan — 30+ saal se.",
+  description: "Navagam, Dindoli ki sabse purani pan ki dukaan — 1986 se.",
   slogan: SHOP_INFO.tagline,
+  foundingDate: String(FOUNDED_YEAR),
+  founder: { "@type": "Person", name: SHOP_INFO.founder },
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/logo.webp`,
   image: [`${SITE_URL}/opengraph-image.jpg`, `${SITE_URL}/images/shop/shop-front-hd.webp`],
@@ -38,7 +40,7 @@ const localBusinessJsonLd = {
   },
   areaServed: SHOP_INFO.areasServed.map((name) => ({ "@type": "Place", name })),
   alternateName: ["Shivshakti Pan Center", "શિવશક્તિ પાન સેન્ટર"],
-  keywords: "pan shop Surat, paan, meetha paan, mava, sopari, cold drinks, Navagam, Dindoli",
+  keywords: "pan shop Surat, paan, meetha paan, mava, sopari, cold drinks, Shivhira Nagar, Navagam, Dindoli",
   hasMap: SHOP_INFO.googleMapsUrl,
   sameAs: [SHOP_INFO.googleMapsUrl],
   openingHoursSpecification: [

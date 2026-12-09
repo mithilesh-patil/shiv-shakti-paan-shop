@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
+import { T } from "./T";
 
 // Auto-rotating crossfade slider for small cards.
-// slides: [{ src, alt, label? }]
+// slides: [{ src, alt, label?, labelGu? }]
 export function ImageSlider({
   slides,
   interval = 2800,
@@ -41,6 +42,7 @@ export function ImageSlider({
             src={slide.src}
             alt={slide.alt}
             fill
+            quality={90}
             sizes={sizes}
             className={fit === "contain" ? "object-contain" : "object-cover"}
           />
@@ -57,7 +59,7 @@ export function ImageSlider({
             transition={{ duration: 0.35 }}
             className="absolute right-3 bottom-3 z-30 rounded-full bg-black/70 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md"
           >
-            {slide.label}
+            <T hi={slide.label} gu={slide.labelGu} />
           </motion.span>
         </AnimatePresence>
       )}

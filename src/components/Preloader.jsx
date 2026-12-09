@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { T } from "./T";
 
 export function Preloader() {
   const [visible, setVisible] = useState(true);
@@ -25,7 +26,7 @@ export function Preloader() {
         >
           <div className="relative flex flex-col items-center gap-5">
             <motion.img
-              src="/logo.webp"
+              src="/logo-320.webp"
               alt="Shiv Shakti Pan Center logo"
               width={160}
               height={160}
@@ -42,13 +43,13 @@ export function Preloader() {
               className="text-center"
             >
               <p className="font-display text-2xl tracking-[0.22em] text-gold-shimmer uppercase sm:text-3xl">
-                Shiv Shakti
+                <T hi="Shiv Shakti" gu="શિવ શક્તિ" />
               </p>
               <p className="mt-1 text-[11px] tracking-[0.38em] text-emerald-300/70 uppercase">
-                Pan Center • Surat
+                <T hi="Pan Center • Surat" gu="પાન સેન્ટર • સુરત" />
               </p>
               <p className="font-display mt-3 text-base text-[#fde68a]/90 italic">
-                Swaad Wahi, Bharosa Wahi
+                <T hi="Swaad Wahi, Bharosa Wahi" gu="સ્વાદ એ જ, ભરોસો એ જ" />
               </p>
             </motion.div>
 

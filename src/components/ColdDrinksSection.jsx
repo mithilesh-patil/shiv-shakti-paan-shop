@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Snowflake } from "lucide-react";
 import { COLD_DRINKS } from "@/data/menu";
 import { FizzCanvas } from "./FizzCanvas";
+import { T } from "./T";
 
 export function ColdDrinksSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -32,11 +33,14 @@ export function ColdDrinksSection() {
         <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <p className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.28em] text-sky-300 uppercase">
-              <Snowflake className="h-3.5 w-3.5" /> Glass • PET Bottle •
-              Sachet • Can
+              <Snowflake className="h-3.5 w-3.5" />{" "}
+              <T
+                hi="Glass • PET Bottle • Sachet • Can"
+                gu="કાચ • PET બોટલ • સેશે • કેન"
+              />
             </p>
             <h2 className="font-display mt-2 text-4xl font-bold text-white sm:text-5xl">
-              Thande &amp; Energy Drinks —{" "}
+              <T hi="Thande & Energy Drinks —" gu="ઠંડા અને એનર્જી ડ્રિંક્સ —" />{" "}
               <span className="bg-gradient-to-r from-red-400 via-emerald-300 to-sky-300 bg-clip-text text-transparent">
                 Thums Up, Sprite, Hell &amp; Red Bull
               </span>
@@ -44,8 +48,10 @@ export function ColdDrinksSection() {
           </div>
 
           <p className="max-w-sm text-xs text-zinc-400 sm:text-sm">
-            Glass bottle, PET bottle, tetra pack, cold drink sachet aur
-            sasti se premium energy drinks — sab ekdum thande milte hain.
+            <T
+              hi="Glass bottle, PET bottle, tetra pack, cold drink sachet aur sasti se premium energy drinks — sab ekdum thande milte hain."
+              gu="કાચની બોટલ, PET બોટલ, ટેટ્રા પેક, કોલ્ડ ડ્રિંક સેશે અને સસ્તાથી પ્રીમિયમ એનર્જી ડ્રિંક્સ — બધું એકદમ ઠંડું મળે છે."
+            />
           </p>
         </div>
 
@@ -70,6 +76,7 @@ export function ColdDrinksSection() {
                       src={activeDrink.image}
                       alt={activeDrink.name}
                       fill
+                      quality={90}
                       sizes="(min-width: 640px) 320px, 90vw"
                       className="object-contain px-2 pt-8 pb-16"
                     />
@@ -78,14 +85,17 @@ export function ColdDrinksSection() {
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-gradient-to-t from-black/45 to-transparent" />
                 <span className="absolute top-3 left-3 z-30 inline-flex items-center gap-1.5 rounded-full border border-sky-400/40 bg-black/65 px-2.5 py-1 text-[10px] font-bold text-sky-300 uppercase backdrop-blur-md">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-400" />
-                  Baraf Jaisa Thanda
+                  <T hi="Baraf Jaisa Thanda" gu="બરફ જેવું ઠંડું" />
                 </span>
                 <div className="absolute right-3 bottom-3 left-3 z-30 rounded-xl bg-black/65 px-3 py-2 backdrop-blur-md">
                   <p className="text-[11px] font-semibold text-sky-300 uppercase">
-                    Chiller Mein Ready
+                    <T hi="Chiller Mein Ready" gu="ચિલરમાં તૈયાર" />
                   </p>
                   <p className="text-xs text-zinc-200">
-                    Glass, Bottle, Sachet &amp; Can
+                    <T
+                      hi="Glass, Bottle, Sachet & Can"
+                      gu="કાચ, બોટલ, સેશે અને કેન"
+                    />
                   </p>
                 </div>
               </div>
@@ -107,40 +117,49 @@ export function ColdDrinksSection() {
                           color: activeDrink.themeColor,
                         }}
                       >
-                        {activeDrink.badge}
+                        <T hi={activeDrink.badge} gu={activeDrink.badgeGu} />
                       </span>
                     )}
 
                     <h3 className="font-display mt-3 text-3xl font-bold text-white sm:text-4xl">
-                      {activeDrink.name}
+                      <T hi={activeDrink.name} gu={activeDrink.nameGu} />
                     </h3>
                     <p className="mt-1 text-xs font-medium tracking-wider text-zinc-300 uppercase">
-                      {activeDrink.subtitle}
+                      <T
+                        hi={activeDrink.subtitle}
+                        gu={activeDrink.subtitleGu}
+                      />
                     </p>
                     <p className="mt-4 text-sm leading-relaxed text-zinc-200">
-                      {activeDrink.description}
+                      <T
+                        hi={activeDrink.description}
+                        gu={activeDrink.descriptionGu}
+                      />
                     </p>
 
                     <div className="mt-5 flex flex-wrap gap-2">
-                      {activeDrink.notes.map((note) => (
+                      {activeDrink.notes.map((note, i) => (
                         <span
                           key={note}
                           className="rounded-full border border-white/15 bg-black/35 px-3 py-1 text-xs text-zinc-200"
                         >
-                          {note}
+                          <T hi={note} gu={activeDrink.notesGu?.[i]} />
                         </span>
                       ))}
                     </div>
 
                     <div className="mt-7 border-t border-white/15 pt-5">
                       <p className="text-[11px] font-semibold tracking-wider text-zinc-400 uppercase">
-                        Dukaan Par Kya Milta Hai
+                        <T hi="Dukaan Par Kya Milta Hai" gu="દુકાને શું મળે છે" />
                       </p>
                       <p
                         className="mt-1 text-sm font-bold"
                         style={{ color: activeDrink.themeColor }}
                       >
-                        {activeDrink.sizesAvailable}
+                        <T
+                          hi={activeDrink.sizesAvailable}
+                          gu={activeDrink.sizesAvailableGu}
+                        />
                       </p>
                     </div>
                   </motion.div>
@@ -174,13 +193,15 @@ export function ColdDrinksSection() {
                     />
                     <div>
                       <p className="text-sm font-bold text-white">
-                        {drink.name}
+                        <T hi={drink.name} gu={drink.nameGu} />
                       </p>
-                      <p className="text-xs text-zinc-400">{drink.subtitle}</p>
+                      <p className="text-xs text-zinc-400">
+                        <T hi={drink.subtitle} gu={drink.subtitleGu} />
+                      </p>
                     </div>
                   </div>
                   <span className="ml-3 shrink-0 rounded-full bg-white/[0.06] px-2.5 py-1 text-[10px] font-semibold text-sky-300">
-                    Thanda
+                    <T hi="Thanda" gu="ઠંડું" />
                   </span>
                 </motion.button>
               );

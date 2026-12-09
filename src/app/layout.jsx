@@ -2,9 +2,12 @@ import {
   Cormorant_Garamond,
   Plus_Jakarta_Sans,
   JetBrains_Mono,
+  Noto_Sans_Gujarati,
+  Noto_Serif_Gujarati,
 } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
+import { LANG_INIT_SCRIPT } from "@/components/LangToggle";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-display",
@@ -24,9 +27,24 @@ const jetbrains = JetBrains_Mono({
   weight: ["400", "500", "600"],
 });
 
+// Gujarati fonts only download once Gujarati text is actually shown.
+const gujaratiSans = Noto_Sans_Gujarati({
+  variable: "--font-gu-sans",
+  subsets: ["gujarati"],
+  weight: ["400", "500", "600", "700"],
+  preload: false,
+});
+
+const gujaratiSerif = Noto_Serif_Gujarati({
+  variable: "--font-gu-serif",
+  subsets: ["gujarati"],
+  weight: ["500", "600", "700"],
+  preload: false,
+});
+
 const title = "Shiv Shakti Pan Center — Pan Shop in Navagam, Dindoli, Surat";
 const description =
-  "Surat ki purani pan shop — Navagam, Dindoli mein 30+ saal se. Calcutta & Banarasi meetha paan, Vagdiya mava, sopari, cold drinks. Udhana, Godadara, Limbayat ke paas. Roz 7 AM – 11 PM.";
+  "Surat ki purani pan shop — Shivhira Nagar, Navagam, Dindoli mein 1986 se. Calcutta & Banarasi meetha paan, Vagdiya mava, sopari, cold drinks. Udhana, Godadara, Limbayat ke paas. Roz 7 AM – 11 PM.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -52,6 +70,7 @@ export const metadata = {
     "tobacco free meetha paan Surat",
     "pan shop open till 11 pm Surat",
     "pan shop Navagam",
+    "pan shop Shivhira Nagar",
     "pan shop Dindoli",
     "pan shop Udhana",
     "pan shop Godadara",
@@ -80,12 +99,12 @@ export const metadata = {
     url: "/",
     siteName: "Shiv Shakti Pan Center",
     title,
-    description: "Swaad Wahi, Bharosa Wahi — 30 Saal Se. Navagam, Dindoli, Surat.",
+    description: "Swaad Wahi, Bharosa Wahi — 1986 Se. Navagam, Dindoli, Surat.",
   },
   twitter: {
     card: "summary_large_image",
     title,
-    description: "Swaad Wahi, Bharosa Wahi — 30 Saal Se. Navagam, Dindoli, Surat.",
+    description: "Swaad Wahi, Bharosa Wahi — 1986 Se. Navagam, Dindoli, Surat.",
   },
   robots: {
     index: true,
@@ -96,7 +115,7 @@ export const metadata = {
   // verification: { google: "XXXXXXXX" },
   other: {
     "geo.region": "IN-GJ",
-    "geo.placename": "Navagam, Dindoli, Surat",
+    "geo.placename": "Shivhira Nagar, Navagam, Dindoli, Surat",
   },
 };
 
@@ -107,9 +126,13 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html
-      lang="en-IN"
-      className={`${cormorant.variable} ${jakarta.variable} ${jetbrains.variable} dark scroll-smooth`}
+      lang="gu-IN"
+      suppressHydrationWarning
+      className={`${cormorant.variable} ${jakarta.variable} ${jetbrains.variable} ${gujaratiSans.variable} ${gujaratiSerif.variable} dark scroll-smooth`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LANG_INIT_SCRIPT }} />
+      </head>
       <body className="bg-[#050b08] text-[#f4f7f5] antialiased selection:bg-[#d4af37]/30 selection:text-[#fde68a] overflow-x-clip">
         {children}
       </body>
