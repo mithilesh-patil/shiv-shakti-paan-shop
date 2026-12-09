@@ -42,9 +42,15 @@ const gujaratiSerif = Noto_Serif_Gujarati({
   preload: false,
 });
 
-const title = "Shiv Shakti Pan Center — Pan Shop in Navagam, Dindoli, Surat";
+// Google: English + Gujarati so both "Shiv Shakti Pan Center" and "શિવ શક્તિ પાન સેન્ટર" searches match.
+const title = "Shiv Shakti Pan Center | શિવ શક્તિ પાન સેન્ટર — Navagam, Surat";
 const description =
-  "Surat ki purani pan shop — Shivhira Nagar, Navagam, Dindoli mein 1986 se. Calcutta & Banarasi meetha paan, Vagdiya mava, sopari, cold drinks. Udhana, Godadara, Limbayat ke paas. Roz 7 AM – 11 PM.";
+  "શિવહીરા નગર, નવાગામ (ડિંડોલી), સુરતની 1986થી ચાલતી પાનની દુકાન. Pan shop in Navagam, Dindoli, Surat — Calcutta & Banarasi meetha paan, Vagdiya mava, sopari, cold drinks. Roz 7 AM – 11 PM.";
+
+// WhatsApp / Facebook / Twitter link preview: Gujarati, like the site's default language.
+const shareTitle = "શિવ શક્તિ પાન સેન્ટર — શિવહીરા નગર, નવાગામ, સુરત";
+const shareDescription =
+  "સ્વાદ એ જ, ભરોસો એ જ — 1986 થી. કલકત્તા અને બનારસી પાન, વગડિયા માવો, સોપારી અને ઠંડા કોલ્ડ ડ્રિંક્સ • રોજ સવારે 7 થી રાત્રે 11.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -89,22 +95,31 @@ export const metadata = {
     "cold drinks Dindoli",
     "Thums Up Dindoli",
     "attar perfume Dindoli",
-    "પાન સેન્ટર સુરત",
+    "શિવ શક્તિ પાન સેન્ટર",
     "શિવશક્તિ પાન સેન્ટર",
+    "પાન સેન્ટર સુરત",
+    "પાનની દુકાન સુરત",
+    "પાન સેન્ટર નવાગામ",
+    "પાન સેન્ટર ડિંડોલી",
+    "પાન સેન્ટર શિવહીરા નગર",
+    "મીઠા પાન સુરત",
+    "વગડિયા માવો",
+    "સોપારી સુરત",
   ],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    locale: "en_IN",
+    locale: "gu_IN",
+    alternateLocale: ["en_IN"],
     url: "/",
-    siteName: "Shiv Shakti Pan Center",
-    title,
-    description: "Swaad Wahi, Bharosa Wahi — 1986 Se. Navagam, Dindoli, Surat.",
+    siteName: "શિવ શક્તિ પાન સેન્ટર | Shiv Shakti Pan Center",
+    title: shareTitle,
+    description: shareDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title,
-    description: "Swaad Wahi, Bharosa Wahi — 1986 Se. Navagam, Dindoli, Surat.",
+    title: shareTitle,
+    description: shareDescription,
   },
   robots: {
     index: true,

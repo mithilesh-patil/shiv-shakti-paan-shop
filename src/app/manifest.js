@@ -1,8 +1,9 @@
 export default function manifest() {
   return {
-    name: "Shiv Shakti Pan Center",
-    short_name: "Shiv Shakti",
-    description: "Navagam, Dindoli ki sabse purani pan ki dukaan — 1986 se.",
+    name: "શિવ શક્તિ પાન સેન્ટર | Shiv Shakti Pan Center",
+    short_name: "શિવ શક્તિ",
+    description: "શિવહીરા નગર, નવાગામ (ડિંડોલી), સુરતની 1986થી ચાલતી પાનની દુકાન.",
+    lang: "gu",
     start_url: "/",
     display: "standalone",
     background_color: "#050b08",

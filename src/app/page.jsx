@@ -19,8 +19,9 @@ const localBusinessJsonLd = {
   "@type": "Store",
   "@id": `${SITE_URL}/#store`,
   name: SHOP_INFO.name,
-  description: "Navagam, Dindoli ki sabse purani pan ki dukaan — 1986 se.",
-  slogan: SHOP_INFO.tagline,
+  description:
+    "શિવહીરા નગર, નવાગામ (ડિંડોલી), સુરતની 1986થી ચાલતી પાનની દુકાન. Oldest pan shop in Navagam, Dindoli, Surat — since 1986.",
+  slogan: [SHOP_INFO.taglineGu, SHOP_INFO.tagline],
   foundingDate: String(FOUNDED_YEAR),
   founder: { "@type": "Person", name: SHOP_INFO.founder },
   url: `${SITE_URL}/`,
@@ -39,8 +40,9 @@ const localBusinessJsonLd = {
     addressCountry: "IN",
   },
   areaServed: SHOP_INFO.areasServed.map((name) => ({ "@type": "Place", name })),
-  alternateName: ["Shivshakti Pan Center", "શિવશક્તિ પાન સેન્ટર"],
-  keywords: "pan shop Surat, paan, meetha paan, mava, sopari, cold drinks, Shivhira Nagar, Navagam, Dindoli",
+  alternateName: ["Shivshakti Pan Center", "શિવ શક્તિ પાન સેન્ટર", "શિવશક્તિ પાન સેન્ટર"],
+  keywords:
+    "pan shop Surat, paan, meetha paan, mava, sopari, cold drinks, Shivhira Nagar, Navagam, Dindoli, પાનની દુકાન સુરત, પાન સેન્ટર નવાગામ, મીઠા પાન, માવો, સોપારી",
   hasMap: SHOP_INFO.googleMapsUrl,
   sameAs: [SHOP_INFO.googleMapsUrl],
   openingHoursSpecification: [
@@ -53,13 +55,15 @@ const localBusinessJsonLd = {
   ],
 };
 
+// Gujarati, matching the FAQ text visitors see by default.
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  inLanguage: "gu",
   mainEntity: FAQS.map((f) => ({
     "@type": "Question",
-    name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
+    name: f.qGu ?? f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.aGu ?? f.a },
   })),
 };
 
