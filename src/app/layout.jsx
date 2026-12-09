@@ -8,6 +8,8 @@ import {
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 import { LANG_INIT_SCRIPT } from "@/components/LangToggle";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-display",
@@ -150,6 +152,9 @@ export default function RootLayout({ children }) {
       </head>
       <body className="bg-[#050b08] text-[#f4f7f5] antialiased selection:bg-[#d4af37]/30 selection:text-[#fde68a] overflow-x-clip">
         {children}
+        {/* Vercel visitor analytics + real-user speed metrics (enable both in the Vercel dashboard) */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
