@@ -20,8 +20,10 @@ export const SHOP_INFO = {
   timings: "7:00 AM – 11:00 PM (Daily)",
   rating: "5.0 ★ on Google",
   googleMapsUrl: "https://share.google/VOvRzUPfyaXOzCqLH",
+  // Exact shop pin (from Google Maps) — used for the map and Google's structured data.
+  geo: { latitude: 21.162626, longitude: 72.854504 },
   mapsEmbedUrl:
-    "https://www.google.com/maps?q=Shiv+Shakti+Pan+Center,+Shivhira+Nagar,+Navagam,+Dindoli+Rd,+Surat,+Gujarat+394210&output=embed",
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3720.745089151028!2d72.8519183761953!3d21.162540483168836!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be051fae74ddbad%3A0x71eb758626dace6c!2sShiv%20Shakti%20Pan%20Center!5e0!3m2!1sen!2sin!4v1796795311263!5m2!1sen!2sin",
   directionsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=Shiv+Shakti+Pan+Center,+Shivhira+Nagar,+Navagam,+Dindoli+Rd,+Surat,+Gujarat+394210",
   streetAddress: "Shop No. 4, Shivhira Nagar, Navagam, Dindoli Rd, near Mahadev Temple",

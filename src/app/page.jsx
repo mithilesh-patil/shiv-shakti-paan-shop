@@ -39,6 +39,7 @@ const localBusinessJsonLd = {
     postalCode: SHOP_INFO.postalCode,
     addressCountry: "IN",
   },
+  geo: { "@type": "GeoCoordinates", ...SHOP_INFO.geo },
   areaServed: SHOP_INFO.areasServed.map((name) => ({ "@type": "Place", name })),
   alternateName: ["Shivshakti Pan Center", "શિવ શક્તિ પાન સેન્ટર", "શિવશક્તિ પાન સેન્ટર"],
   keywords:
