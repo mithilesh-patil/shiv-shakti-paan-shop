@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { T } from "./T";
 
@@ -25,16 +26,21 @@ export function Preloader() {
           className="fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center bg-[#040806]"
         >
           <div className="relative flex flex-col items-center gap-5">
-            <motion.img
-              src="/logo-320.webp"
-              alt="Shiv Shakti Pan Center logo"
-              width={160}
-              height={160}
+            <motion.div
               initial={{ scale: 0.6, opacity: 0, rotate: -20 }}
               animate={{ scale: 1, opacity: 1, rotate: 0 }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
               className="h-40 w-40 drop-shadow-[0_0_28px_rgba(212,175,55,0.5)]"
-            />
+            >
+              <Image
+                src="/logo-320.webp"
+                alt="Shiv Shakti Pan Center logo"
+                width={160}
+                height={160}
+                loading="eager"
+                className="h-40 w-40"
+              />
+            </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 12 }}
