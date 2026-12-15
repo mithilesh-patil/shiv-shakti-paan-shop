@@ -3,7 +3,6 @@
 @theme inline {
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
 }
 
 :root {
@@ -38,7 +37,7 @@ html:not([data-lang="hi"]) .lang-hi {
 }
 
 .font-mono-price {
-  font-family: var(--font-mono), monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 /* Luxury Metallic Gold Shimmer */

@@ -455,7 +455,7 @@ export function ReviewsAndFooter() {
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-zinc-500 sm:flex-row">
+          <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-zinc-400 sm:flex-row">
             <p className="text-center sm:text-left">
               © <CurrentYear />{" "}
               <T hi={SHOP_INFO.name} gu={SHOP_NAME_GU} />
@@ -472,7 +472,7 @@ export function ReviewsAndFooter() {
             </p>
           </div>
 
-          <p className="mt-5 text-center text-[11px] leading-relaxed text-zinc-500">
+          <p className="mt-5 text-center text-[11px] leading-relaxed text-zinc-400">
             <T
               hi={`Surat mein pan shop — ${SHOP_INFO.areasServed.join(" • ")}`}
               gu={`સુરતમાં પાનની દુકાન — ${SHOP_INFO.areasServed

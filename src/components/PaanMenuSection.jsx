@@ -167,7 +167,7 @@ export function PaanMenuSection() {
                   src={item.image}
                   alt={item.name}
                   fill
-                  quality={90}
+                  quality={75}
                   sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
@@ -262,7 +262,7 @@ export function PaanMenuSection() {
           ))}
         </div>
 
-        <p className="mt-8 text-center text-xs text-zinc-500">
+        <p className="mt-8 text-center text-xs text-zinc-400">
           <T
             hi="Bina tambakhu wala Meetha Paan, Meetha Mava aur Plain Sada milta hai • Tambakhu wale variants bhi milte hain (Ratna 320, Jagat, Baghban 138/69, Baba 120)."
             gu="તમાકુ વગરનું મીઠું પાન, મીઠો માવો અને પ્લેન સાદું મળે છે • તમાકુવાળા વેરિયન્ટ પણ મળે છે (રત્ના ૩૨૦, જગત, બાઘબાન ૧૩૮/૬૯, બાબા ૧૨૦)."

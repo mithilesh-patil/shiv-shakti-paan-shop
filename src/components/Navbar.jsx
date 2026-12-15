@@ -189,7 +189,7 @@ export function Navbar() {
             alt="Shiv Shakti Pan Center logo"
             width={80}
             height={80}
-            priority
+            loading="eager"
             className="h-10 w-10 shrink-0 drop-shadow-[0_0_10px_rgba(212,175,55,0.35)] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
           />
           <div className="leading-tight whitespace-nowrap">

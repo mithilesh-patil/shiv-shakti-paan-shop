@@ -42,7 +42,7 @@ export function ImageSlider({
             src={slide.src}
             alt={slide.alt}
             fill
-            quality={90}
+            quality={75}
             sizes={sizes}
             className={fit === "contain" ? "object-contain" : "object-cover"}
           />

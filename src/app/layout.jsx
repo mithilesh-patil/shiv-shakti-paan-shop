@@ -1,7 +1,6 @@
 import {
   Cormorant_Garamond,
   Plus_Jakarta_Sans,
-  JetBrains_Mono,
   Noto_Sans_Gujarati,
   Noto_Serif_Gujarati,
 } from "next/font/google";
@@ -11,37 +10,29 @@ import { LANG_INIT_SCRIPT } from "@/components/LangToggle";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
+// All four are variable fonts: one file per family covers every weight we use.
 const cormorant = Cormorant_Garamond({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
 });
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
 });
 
-const jetbrains = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-// Gujarati fonts only download once Gujarati text is actually shown.
+// Gujarati is the default language, so these are preloaded. "optional" means a
+// late font is skipped for that visit instead of swapping in and shifting the layout.
 const gujaratiSans = Noto_Sans_Gujarati({
   variable: "--font-gu-sans",
   subsets: ["gujarati"],
-  weight: ["400", "500", "600", "700"],
-  preload: false,
+  display: "optional",
 });
 
 const gujaratiSerif = Noto_Serif_Gujarati({
   variable: "--font-gu-serif",
   subsets: ["gujarati"],
-  weight: ["500", "600", "700"],
-  preload: false,
+  display: "optional",
 });
 
 // Google: English + Gujarati so both "Shiv Shakti Pan Center" and "શિવ શક્તિ પાન સેન્ટર" searches match.
@@ -145,7 +136,7 @@ export default function RootLayout({ children }) {
     <html
       lang="gu-IN"
       suppressHydrationWarning
-      className={`${cormorant.variable} ${jakarta.variable} ${jetbrains.variable} ${gujaratiSans.variable} ${gujaratiSerif.variable} dark scroll-smooth`}
+      className={`${cormorant.variable} ${jakarta.variable} ${gujaratiSans.variable} ${gujaratiSerif.variable} dark scroll-smooth`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: LANG_INIT_SCRIPT }} />

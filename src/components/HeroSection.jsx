@@ -60,7 +60,8 @@ export function HeroSection() {
           alt="Fresh Banarasi Meetha Paan at Shiv Shakti Pan Center"
           fill
           sizes="100vw"
-          priority
+          preload
+          fetchPriority="high"
           className="object-cover object-right opacity-75"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#050b08] via-[#050b08]/88 to-transparent" />
@@ -300,7 +301,7 @@ export function HeroSection() {
                 className="pt-3"
               />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 bg-gradient-to-t from-black/40 to-transparent" />
-              <span className="absolute top-2.5 left-3 z-30 inline-flex items-center gap-1 rounded-full bg-sky-600 px-2.5 py-0.5 text-[10px] font-semibold text-white shadow-md">
+              <span className="absolute top-2.5 left-3 z-30 inline-flex items-center gap-1 rounded-full bg-sky-700 px-2.5 py-0.5 text-[10px] font-semibold text-white shadow-md">
                 <Snowflake className="h-3 w-3 text-white" />{" "}
                 <T hi="Baraf Jaisa Thanda" gu="બરફ જેવું ઠંડું" />
               </span>
